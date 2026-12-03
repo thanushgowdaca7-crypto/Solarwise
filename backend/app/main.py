@@ -1,5 +1,6 @@
 """SolarWise FastAPI entry point."""
 
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -14,13 +15,19 @@ app = FastAPI(
     description="Independent rooftop solar planning and savings estimation platform for Indian households and small businesses.",
 )
 
+allowed_origins = [
+    settings.frontend_origin,
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+for env_key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    host = os.environ.get(env_key)
+    if host:
+        allowed_origins.append(f"https://{host}")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        settings.frontend_origin,
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

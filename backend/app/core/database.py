@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
 from supabase import Client, create_client
@@ -10,7 +11,11 @@ from supabase import Client, create_client
 from app.core.config import Settings, get_settings
 from app.data.placeholder import get_initial_assessments_copy
 
-LOCAL_STORE_PATH = Path(__file__).resolve().parents[2] / ".local_assessments.json"
+LOCAL_STORE_PATH = (
+    Path("/tmp") / ".local_assessments.json"
+    if os.environ.get("VERCEL")
+    else Path(__file__).resolve().parents[2] / ".local_assessments.json"
+)
 
 
 class DatabaseManager:
