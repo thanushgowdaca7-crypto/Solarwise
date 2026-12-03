@@ -2,10 +2,13 @@ import type {
   AssessmentDetail,
   AssessmentSummary,
   BackendHealth,
+  ConsumptionCalculateResponse,
   ConsumptionInput,
+  FinancialCalculationResult,
   FinancialPayload,
   LocationInput,
   PvgisTiltResponse,
+  RecommendationCalculationResult,
   RecommendationPayload,
   ReferenceCity,
   RooftopCalculateResponse,
@@ -118,6 +121,53 @@ export async function calculateRooftop(payload: {
 }): Promise<RooftopCalculateResponse | null> {
   try {
     return await fetchJson<RooftopCalculateResponse>('/rooftop/calculate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+  } catch {
+    return null
+  }
+}
+
+export async function calculateConsumption(payload: {
+  assessment_id?: string | null
+  consumption: ConsumptionInput
+  persist: boolean
+}): Promise<ConsumptionCalculateResponse | null> {
+  try {
+    return await fetchJson<ConsumptionCalculateResponse>('/consumption/calculate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+  } catch {
+    return null
+  }
+}
+
+export async function calculateSolarRecommendation(payload: {
+  assessment_id?: string | null
+  location: LocationInput
+  rooftop: RooftopInput
+  consumption: ConsumptionInput
+}): Promise<RecommendationCalculationResult | null> {
+  try {
+    return await fetchJson<RecommendationCalculationResult>('/recommendations/calculate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+  } catch {
+    return null
+  }
+}
+
+export async function calculateFinancialAnalysis(payload: {
+  location: LocationInput
+  rooftop: RooftopInput
+  consumption: ConsumptionInput
+  installer_quote_inr?: number | null
+}): Promise<FinancialCalculationResult | null> {
+  try {
+    return await fetchJson<FinancialCalculationResult>('/financial/calculate', {
       method: 'POST',
       body: JSON.stringify(payload),
     })

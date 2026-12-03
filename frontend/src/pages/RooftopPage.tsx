@@ -4,9 +4,11 @@ import {
   ArrowLeft,
   ArrowRight,
   Buildings,
+  Check,
   Compass,
   HouseLine,
   Info,
+  Sun,
   WarningCircle,
 } from '@phosphor-icons/react'
 import { AppShell } from '../components/layout/AppShell'
@@ -16,17 +18,73 @@ import { Card } from '../components/ui/Card'
 import { FormField, SelectInput, TextInput } from '../components/ui/FormField'
 import { StatCard } from '../components/ui/StatCard'
 import { useAssessment } from '../context/useAssessment'
-import type { OrientationChoice, RoofMaterial, RoofStyle } from '../types/solar'
+import type {
+  ObstacleDetail,
+  ObstacleKind,
+  ObstaclePosition,
+  RoofStyle,
+  SunlightLevel,
+} from '../types/solar'
 
-const PANEL_WATTAGE_PRESETS = [450, 540, 550, 580, 600]
+const OBSTACLE_CATALOG: Array<{
+  kind: ObstacleKind
+  label: string
+  defaultHeight: number
+  defaultDistance: number
+  defaultPosition: ObstaclePosition
+}> = [
+  {
+    kind: 'water_tank',
+    label: 'Water tank',
+    defaultHeight: 1.8,
+    defaultDistance: 0.5,
+    defaultPosition: 'North',
+  },
+  {
+    kind: 'nearby_building',
+    label: 'Nearby building',
+    defaultHeight: 5.0,
+    defaultDistance: 3.0,
+    defaultPosition: 'South',
+  },
+  {
+    kind: 'trees',
+    label: 'Trees',
+    defaultHeight: 4.5,
+    defaultDistance: 2.5,
+    defaultPosition: 'East',
+  },
+  {
+    kind: 'staircase_room',
+    label: 'Staircase room',
+    defaultHeight: 2.8,
+    defaultDistance: 0.5,
+    defaultPosition: 'North',
+  },
+]
 
-const ORIENTATION_OPTIONS: Array<{ value: OrientationChoice; label: string }> = [
-  { value: 'Auto', label: 'Auto (South reference for Mysuru / India)' },
-  { value: 'South', label: 'South (True South baseline)' },
-  { value: 'South-East', label: 'South-East' },
-  { value: 'South-West', label: 'South-West' },
-  { value: 'East', label: 'East' },
-  { value: 'West', label: 'West' },
+const POSITIONS: ObstaclePosition[] = ['North', 'South', 'East', 'West', 'Center']
+
+const SUNLIGHT_OPTIONS: Array<{
+  value: SunlightLevel
+  label: string
+  hint: string
+}> = [
+  {
+    value: 'mostly_sunny',
+    label: 'Mostly sunny',
+    hint: 'Direct sunlight across most of the day (9 AM – 4 PM)',
+  },
+  {
+    value: 'partially_shaded',
+    label: 'Partially shaded',
+    hint: 'Some shadows during morning or late afternoon',
+  },
+  {
+    value: 'mostly_shaded',
+    label: 'Mostly shaded',
+    hint: 'Frequent shade from nearby structures or trees',
+  },
 ]
 
 export function RooftopPage() {
@@ -51,6 +109,47 @@ export function RooftopPage() {
     })
   }
 
+  const handleToggleNoObstacles = () => {
+    setRooftop({
+      ...rooftop,
+      no_obstacles: true,
+      obstacle_details: [],
+    })
+  }
+
+  const handleToggleObstacle = (preset: (typeof OBSTACLE_CATALOG)[number]) => {
+    const exists = rooftop.obstacle_details.some((o) => o.kind === preset.kind)
+    const updated: ObstacleDetail[] = exists
+      ? rooftop.obstacle_details.filter((o) => o.kind !== preset.kind)
+      : [
+          ...rooftop.obstacle_details,
+          {
+            kind: preset.kind,
+            height_m: preset.defaultHeight,
+            distance_m: preset.defaultDistance,
+            position: preset.defaultPosition,
+          },
+        ]
+
+    setRooftop({
+      ...rooftop,
+      no_obstacles: false,
+      obstacle_details: updated,
+    })
+  }
+
+  const updateObstacleDetail = (
+    kind: ObstacleKind,
+    patch: Partial<ObstacleDetail>
+  ) => {
+    setRooftop({
+      ...rooftop,
+      obstacle_details: rooftop.obstacle_details.map((item) =>
+        item.kind === kind ? { ...item, ...patch } : item
+      ),
+    })
+  }
+
   const handleSaveAndContinue = async (event: FormEvent) => {
     event.preventDefault()
     setSaving(true)
@@ -66,27 +165,27 @@ export function RooftopPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111C16]">
-            Rooftop dimensions & solar capacity
+            Tell us about your rooftop
           </h1>
           <p className="mt-1 text-sm text-[#43564B]">
-            Connected to {location.city}, {location.state} ({location.latitude.toFixed(2)}° N). Enter terrace dimensions, usable-area deductions, and panel specs.
+            Location: {location.city}, {location.state} ({location.latitude.toFixed(4)}° N, {location.longitude.toFixed(4)}° E). Enter your terrace dimensions and obstacles — SolarWise handles the technical sizing.
           </p>
         </div>
         {storageMode ? (
           <span className="text-xs font-mono-num text-[#5F7166]">
-            Saved via {storageMode === 'supabase' ? 'Supabase' : 'local fallback'}
+            Saved via {storageMode === 'supabase' ? 'Supabase' : 'local storage'}
           </span>
         ) : null}
       </div>
 
       <form onSubmit={handleSaveAndContinue} className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Inputs Column */}
+        {/* Left Beginner-Friendly Inputs Column */}
         <div className="lg:col-span-6 space-y-6">
-          <Card className="space-y-5">
+          <Card className="space-y-6">
             {/* Property Category */}
             <div>
               <span className="block text-sm font-medium text-[#111C16] mb-2">
-                Property category
+                Building type
               </span>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <button
@@ -100,8 +199,8 @@ export function RooftopPage() {
                 >
                   <HouseLine size={18} weight="regular" className="text-[#0F3D26] shrink-0" />
                   <div>
-                    <div className="text-sm font-semibold text-[#111C16]">Household</div>
-                    <div className="text-xs text-[#5F7166]">Residential terrace</div>
+                    <div className="text-sm font-semibold text-[#111C16]">Home</div>
+                    <div className="text-xs text-[#5F7166]">Independent house or duplex</div>
                   </div>
                 </button>
 
@@ -117,66 +216,18 @@ export function RooftopPage() {
                   <Buildings size={18} weight="regular" className="text-[#0F3D26] shrink-0" />
                   <div>
                     <div className="text-sm font-semibold text-[#111C16]">Small business</div>
-                    <div className="text-xs text-[#5F7166]">Shop, clinic, or shed</div>
+                    <div className="text-xs text-[#5F7166]">Shop, clinic, or office</div>
                   </div>
                 </button>
               </div>
             </div>
 
-            {/* Roof Type: Flat vs Sloped */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <span className="block text-sm font-medium text-[#111C16] mb-2">
-                  Roof type
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleRoofStyleChange('flat')}
-                    className={`h-10 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
-                      rooftop.roof_style === 'flat'
-                        ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                        : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
-                    }`}
-                  >
-                    Flat
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRoofStyleChange('sloped')}
-                    className={`h-10 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
-                      rooftop.roof_style === 'sloped'
-                        ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                        : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
-                    }`}
-                  >
-                    Sloped
-                  </button>
-                </div>
-              </div>
-
-              <FormField label="Roof surface material" htmlFor="roof-material">
-                <SelectInput
-                  id="roof-material"
-                  value={rooftop.roof_type}
-                  onChange={(e) =>
-                    setRooftop({ ...rooftop, roof_type: e.target.value as RoofMaterial })
-                  }
-                >
-                  <option value="rcc_flat">RCC flat concrete terrace</option>
-                  <option value="metal_sheet">Metal / GI sheet roof</option>
-                  <option value="sloped_tile">Sloped clay / Mangalore tile</option>
-                  <option value="elevated_pergola">Elevated pergola structure</option>
-                </SelectInput>
-              </FormField>
-            </div>
-
-            {/* Terrace Length & Width (metres) */}
+            {/* Terrace Dimensions */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField
-                label="Terrace length (m)"
+                label="Terrace length (metres)"
                 htmlFor="terrace-length"
-                helperText="Longest clear edge in metres."
+                helperText="Approximate length from one edge to the other."
               >
                 <TextInput
                   id="terrace-length"
@@ -197,9 +248,9 @@ export function RooftopPage() {
               </FormField>
 
               <FormField
-                label="Terrace width (m)"
+                label="Terrace width (metres)"
                 htmlFor="terrace-width"
-                helperText="Perpendicular width in metres."
+                helperText="Approximate width across the terrace."
               >
                 <TextInput
                   id="terrace-width"
@@ -220,256 +271,202 @@ export function RooftopPage() {
               </FormField>
             </div>
 
-            {/* Editable Usable Area Deductions + Optional Manual Usable Area */}
-            <div className="rounded-xl border border-[#111C16]/10 bg-[#F6FAF7] p-4 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-[#111C16]">
-                  Usable area deductions (editable)
-                </span>
-                <span className="text-xs font-mono-num text-[#0F3D26]">
-                  Total deducted:{' '}
-                  {(
-                    rooftop.walkway_deduction_pct +
-                    rooftop.maintenance_deduction_pct +
-                    rooftop.inaccessible_deduction_pct
-                  ).toFixed(0)}
-                  %
-                </span>
+            {/* Roof Type: Flat vs Sloped */}
+            <div>
+              <span className="block text-sm font-medium text-[#111C16] mb-2">
+                Roof type
+              </span>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleRoofStyleChange('flat')}
+                  className={`rounded-lg border p-3 text-left transition-colors cursor-pointer ${
+                    rooftop.roof_style === 'flat'
+                      ? 'border-[#0F3D26] bg-[#E8F5EC]'
+                      : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                  }`}
+                >
+                  <div className="text-sm font-semibold text-[#111C16]">Flat roof</div>
+                  <div className="text-xs text-[#5F7166]">Open concrete terrace</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleRoofStyleChange('sloped')}
+                  className={`rounded-lg border p-3 text-left transition-colors cursor-pointer ${
+                    rooftop.roof_style === 'sloped'
+                      ? 'border-[#0F3D26] bg-[#E8F5EC]'
+                      : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                  }`}
+                >
+                  <div className="text-sm font-semibold text-[#111C16]">Sloped roof</div>
+                  <div className="text-xs text-[#5F7166]">Tilted tile or metal sheet</div>
+                </button>
               </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <FormField label="Walkways (%)" htmlFor="walkway-pct">
-                  <TextInput
-                    id="walkway-pct"
-                    type="number"
-                    min={0}
-                    max={50}
-                    className="font-mono-num"
-                    value={rooftop.walkway_deduction_pct}
-                    onChange={(e) =>
-                      setRooftop({
-                        ...rooftop,
-                        walkway_deduction_pct: Math.max(0, Math.min(50, Number(e.target.value) || 0)),
-                      })
-                    }
-                  />
-                </FormField>
-
-                <FormField label="Maintenance (%)" htmlFor="maintenance-pct">
-                  <TextInput
-                    id="maintenance-pct"
-                    type="number"
-                    min={0}
-                    max={40}
-                    className="font-mono-num"
-                    value={rooftop.maintenance_deduction_pct}
-                    onChange={(e) =>
-                      setRooftop({
-                        ...rooftop,
-                        maintenance_deduction_pct: Math.max(
-                          0,
-                          Math.min(40, Number(e.target.value) || 0)
-                        ),
-                      })
-                    }
-                  />
-                </FormField>
-
-                <FormField label="Inaccessible (%)" htmlFor="inaccessible-pct">
-                  <TextInput
-                    id="inaccessible-pct"
-                    type="number"
-                    min={0}
-                    max={60}
-                    className="font-mono-num"
-                    value={rooftop.inaccessible_deduction_pct}
-                    onChange={(e) =>
-                      setRooftop({
-                        ...rooftop,
-                        inaccessible_deduction_pct: Math.max(
-                          0,
-                          Math.min(60, Number(e.target.value) || 0)
-                        ),
-                      })
-                    }
-                  />
-                </FormField>
-              </div>
-
-              <FormField
-                label="Optional manual usable roof area (m²)"
-                htmlFor="manual-usable-area"
-                helperText="Leave blank to compute automatically from deductions above. Capped below 95% of total area."
-              >
-                <TextInput
-                  id="manual-usable-area"
-                  type="number"
-                  step="0.5"
-                  min={1}
-                  placeholder="Auto-calculated after deductions"
-                  className="font-mono-num"
-                  value={rooftop.manual_usable_area_m2 ?? ''}
-                  onChange={(e) => {
-                    const raw = e.target.value.trim()
-                    setRooftop({
-                      ...rooftop,
-                      manual_usable_area_m2: raw === '' ? null : Number(raw),
-                    })
-                  }}
-                />
-              </FormField>
             </div>
 
-            {/* Panel Wattage & Editable Dimensions */}
+            {/* Simple Obstacle Section */}
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-medium text-[#111C16]">
-                  Panel wattage (default 550 W)
+              <div>
+                <span className="block text-sm font-medium text-[#111C16]">
+                  Are there any obstacles on or near your roof?
                 </span>
-                <span className="font-mono-num text-xs text-[#5F7166]">
-                  {rooftop.panel_wattage_w} Wp selected
-                </span>
+                <p className="text-xs text-[#5F7166] mt-0.5">
+                  Select any items that block space or cast shadows on your terrace.
+                </p>
               </div>
+
               <div className="flex flex-wrap gap-2">
-                {PANEL_WATTAGE_PRESETS.map((watt) => {
-                  const selected = rooftop.panel_wattage_w === watt
+                {OBSTACLE_CATALOG.map((preset) => {
+                  const selected =
+                    !rooftop.no_obstacles &&
+                    rooftop.obstacle_details.some((o) => o.kind === preset.kind)
                   return (
                     <button
-                      key={watt}
+                      key={preset.kind}
                       type="button"
-                      onClick={() => setRooftop({ ...rooftop, panel_wattage_w: watt })}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-mono-num font-medium transition-colors cursor-pointer ${
+                      onClick={() => handleToggleObstacle(preset)}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
                         selected
                           ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                          : 'border-[#111C16]/12 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
+                          : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
                       }`}
                     >
-                      {watt} W
+                      {selected ? <Check size={12} weight="bold" /> : null}
+                      {preset.label}
+                    </button>
+                  )
+                })}
+
+                <button
+                  type="button"
+                  onClick={handleToggleNoObstacles}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                    rooftop.no_obstacles
+                      ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
+                      : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
+                  }`}
+                >
+                  {rooftop.no_obstacles ? <Check size={12} weight="bold" /> : null}
+                  No obstacles
+                </button>
+              </div>
+
+              {!rooftop.no_obstacles && rooftop.obstacle_details.length > 0 ? (
+                <div className="space-y-3 pt-1">
+                  {rooftop.obstacle_details.map((obs) => {
+                    const meta = OBSTACLE_CATALOG.find((c) => c.kind === obs.kind)
+                    return (
+                      <div
+                        key={obs.kind}
+                        className="rounded-xl border border-[#111C16]/10 bg-[#F6FAF7] p-3.5 space-y-3"
+                      >
+                        <div className="text-xs font-semibold text-[#111C16]">
+                          {meta?.label ?? obs.kind} — approximate details
+                        </div>
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                          <label className="flex flex-col gap-1">
+                            <span className="text-[11px] font-medium text-[#43564B]">
+                              Height (m)
+                            </span>
+                            <TextInput
+                              type="number"
+                              step="0.5"
+                              min={0.5}
+                              max={30}
+                              className="h-9 font-mono-num text-xs"
+                              value={obs.height_m}
+                              onChange={(e) =>
+                                updateObstacleDetail(obs.kind, {
+                                  height_m: Math.max(0.5, Number(e.target.value) || 0.5),
+                                })
+                              }
+                            />
+                          </label>
+
+                          <label className="flex flex-col gap-1">
+                            <span className="text-[11px] font-medium text-[#43564B]">
+                              Distance (m)
+                            </span>
+                            <TextInput
+                              type="number"
+                              step="0.5"
+                              min={0}
+                              max={50}
+                              className="h-9 font-mono-num text-xs"
+                              value={obs.distance_m}
+                              onChange={(e) =>
+                                updateObstacleDetail(obs.kind, {
+                                  distance_m: Math.max(0, Number(e.target.value) || 0),
+                                })
+                              }
+                            />
+                          </label>
+
+                          <label className="flex flex-col gap-1">
+                            <span className="text-[11px] font-medium text-[#43564B]">
+                              Position
+                            </span>
+                            <SelectInput
+                              className="h-9 text-xs"
+                              value={obs.position}
+                              onChange={(e) =>
+                                updateObstacleDetail(obs.kind, {
+                                  position: e.target.value as ObstaclePosition,
+                                })
+                              }
+                            >
+                              {POSITIONS.map((pos) => (
+                                <option key={pos} value={pos}>
+                                  {pos}
+                                </option>
+                              ))}
+                            </SelectInput>
+                          </label>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              ) : null}
+            </div>
+
+            {/* Simple Sunlight Observation */}
+            <div className="space-y-2.5">
+              <div>
+                <span className="block text-sm font-medium text-[#111C16]">
+                  How sunny is your rooftop during the day?
+                </span>
+                <p className="text-xs text-[#5F7166] mt-0.5">
+                  Your observation helps adjust the estimate, though an on-site check is still needed for exact shadow mapping.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {SUNLIGHT_OPTIONS.map((opt) => {
+                  const selected = rooftop.sunlight_level === opt.value
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() =>
+                        setRooftop({ ...rooftop, sunlight_level: opt.value })
+                      }
+                      className={`rounded-lg border p-3 text-left transition-colors cursor-pointer ${
+                        selected
+                          ? 'border-[#0F3D26] bg-[#E8F5EC]'
+                          : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#111C16]">
+                        <Sun size={14} weight="regular" className="text-[#0F3D26] shrink-0" />
+                        {opt.label}
+                      </div>
+                      <p className="mt-1 text-[11px] text-[#5F7166] leading-snug">
+                        {opt.hint}
+                      </p>
                     </button>
                   )
                 })}
               </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 pt-1">
-                <FormField label="Custom wattage (W)" htmlFor="panel-wattage">
-                  <TextInput
-                    id="panel-wattage"
-                    type="number"
-                    min={250}
-                    max={800}
-                    className="font-mono-num"
-                    value={rooftop.panel_wattage_w}
-                    onChange={(e) =>
-                      setRooftop({
-                        ...rooftop,
-                        panel_wattage_w: Math.max(250, Number(e.target.value) || 550),
-                      })
-                    }
-                  />
-                </FormField>
-
-                <FormField label="Panel length (m)" htmlFor="panel-length">
-                  <TextInput
-                    id="panel-length"
-                    type="number"
-                    step="0.001"
-                    min={1.0}
-                    max={3.5}
-                    className="font-mono-num"
-                    value={rooftop.panel_length_m}
-                    onChange={(e) =>
-                      setRooftop({
-                        ...rooftop,
-                        panel_length_m: Math.max(1.0, Number(e.target.value) || 2.278),
-                      })
-                    }
-                  />
-                </FormField>
-
-                <FormField label="Panel width (m)" htmlFor="panel-width">
-                  <TextInput
-                    id="panel-width"
-                    type="number"
-                    step="0.001"
-                    min={0.7}
-                    max={2.0}
-                    className="font-mono-num"
-                    value={rooftop.panel_width_m}
-                    onChange={(e) =>
-                      setRooftop({
-                        ...rooftop,
-                        panel_width_m: Math.max(0.7, Number(e.target.value) || 1.134),
-                      })
-                    }
-                  />
-                </FormField>
-              </div>
-            </div>
-
-            {/* Orientation & Slope */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <FormField
-                label="Preferred panel orientation"
-                htmlFor="preferred-orientation"
-                helperText="South is the baseline reference for Mysuru."
-              >
-                <SelectInput
-                  id="preferred-orientation"
-                  value={rooftop.preferred_orientation}
-                  onChange={(e) =>
-                    setRooftop({
-                      ...rooftop,
-                      preferred_orientation: e.target.value as OrientationChoice,
-                    })
-                  }
-                >
-                  {ORIENTATION_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </SelectInput>
-              </FormField>
-
-              {rooftop.roof_style === 'sloped' ? (
-                <FormField
-                  label="Existing roof slope (deg)"
-                  htmlFor="roof-slope-deg"
-                  helperText="Flush-mounted panels follow roof pitch."
-                >
-                  <TextInput
-                    id="roof-slope-deg"
-                    type="number"
-                    min={0}
-                    max={45}
-                    className="font-mono-num"
-                    value={rooftop.existing_roof_slope_deg}
-                    onChange={(e) =>
-                      setRooftop({
-                        ...rooftop,
-                        existing_roof_slope_deg: Number(e.target.value) || 0,
-                      })
-                    }
-                  />
-                </FormField>
-              ) : (
-                <FormField
-                  label="PVGIS optimal tilt (flat roof)"
-                  htmlFor="pvgis-tilt-readonly"
-                  helperText={`Auto-derived for ${location.city} coordinates.`}
-                >
-                  <TextInput
-                    id="pvgis-tilt-readonly"
-                    readOnly
-                    className="font-mono-num bg-[#F6FAF7]"
-                    value={
-                      calc
-                        ? `${calc.tilt_recommendation.recommended_tilt_deg}° ${calc.tilt_recommendation.recommended_orientation}`
-                        : 'Calculating...'
-                    }
-                  />
-                </FormField>
-              )}
             </div>
 
             <div className="pt-3 border-t border-[#111C16]/10 flex flex-wrap items-center justify-between gap-3">
@@ -478,82 +475,32 @@ export function RooftopPage() {
                 Back to location
               </Button>
               <Button type="submit" disabled={saving || calculatingRooftop}>
-                {saving ? 'Saving to database...' : 'Save & continue to consumption'}
+                {saving ? 'Saving...' : 'Save & continue to usage'}
                 <ArrowRight size={16} weight="regular" />
               </Button>
             </div>
           </Card>
         </div>
 
-        {/* Right Live Output & Layout Visualization Column */}
+        {/* Right Live Output & Simplified Layout Preview Column */}
         <div className="lg:col-span-6 space-y-6">
           {calc ? (
             <>
-              {/* Key KPI Strip */}
               <div className="grid grid-cols-2 gap-4">
                 <StatCard
-                  label="Max theoretical capacity"
+                  label="Max feasible solar capacity"
                   value={`${calc.theoretical_capacity_kw.toFixed(2)} kW`}
-                  context={`${calc.max_panels} × ${calc.panel_wattage_w} W panels`}
+                  context={`${calc.max_panels} panels (${calc.panel_wattage_w} W each)`}
                   highlight
                 />
                 <StatCard
-                  label="Usable roof area"
+                  label="Estimated usable area"
                   value={`${calc.usable_area_m2.toFixed(1)} m²`}
-                  context={`Out of ${calc.total_terrace_area_m2.toFixed(1)} m² total (${calc.deduction_breakdown.total_deducted_pct}% deducted)`}
+                  context={`Out of ${calc.total_terrace_area_m2.toFixed(1)} m² total terrace`}
                 />
               </div>
 
-              {/* Panel Details & Arrangement */}
-              <Card className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-base font-semibold text-[#111C16]">
-                    Panel details & roof utilization
-                  </h2>
-                  {calc.manual_area_clamped ? (
-                    <span className="text-xs text-[#B45309] font-medium">
-                      Manual area capped at 95% of terrace
-                    </span>
-                  ) : null}
-                </div>
-
-                <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
-                  <div className="rounded-lg bg-[#F6FAF7] p-3 border border-[#111C16]/8">
-                    <dt className="text-xs text-[#5F7166]">Panel count</dt>
-                    <dd className="mt-0.5 font-mono-num font-semibold text-[#111C16]">
-                      {calc.max_panels} modules
-                    </dd>
-                  </div>
-                  <div className="rounded-lg bg-[#F6FAF7] p-3 border border-[#111C16]/8">
-                    <dt className="text-xs text-[#5F7166]">Individual panel wattage</dt>
-                    <dd className="mt-0.5 font-mono-num font-semibold text-[#111C16]">
-                      {calc.panel_wattage_w} W ({rooftop.panel_length_m} × {rooftop.panel_width_m} m)
-                    </dd>
-                  </div>
-                  <div className="rounded-lg bg-[#F6FAF7] p-3 border border-[#111C16]/8">
-                    <dt className="text-xs text-[#5F7166]">Estimated occupied area</dt>
-                    <dd className="mt-0.5 font-mono-num font-semibold text-[#111C16]">
-                      {calc.occupied_panel_area_m2.toFixed(1)} m² modules ({calc.usable_area_utilization_pct}% of usable)
-                    </dd>
-                  </div>
-                  <div className="rounded-lg bg-[#F6FAF7] p-3 border border-[#111C16]/8">
-                    <dt className="text-xs text-[#5F7166]">Suggested arrangement</dt>
-                    <dd className="mt-0.5 font-medium text-[#0F3D26]">
-                      {calc.arrangement.summary_label}
-                    </dd>
-                  </div>
-                </dl>
-
-                {/* Area deduction breakdown */}
-                <div className="text-xs text-[#43564B] border-t border-[#111C16]/10 pt-3 flex flex-wrap gap-x-5 gap-y-1">
-                  <span>Total: {calc.total_terrace_area_m2.toFixed(1)} m²</span>
-                  <span>Walkways: -{calc.deduction_breakdown.walkway_m2.toFixed(1)} m²</span>
-                  <span>Maintenance: -{calc.deduction_breakdown.maintenance_m2.toFixed(1)} m²</span>
-                  <span>Inaccessible: -{calc.deduction_breakdown.inaccessible_m2.toFixed(1)} m²</span>
-                </div>
-              </Card>
-
-              {/* Rooftop Layout Preview */}
+              {/* Simplified Rooftop Layout Preview */}
               <Card>
                 <RooftopLayoutPreview
                   layout={calc.layout_preview}
@@ -565,24 +512,36 @@ export function RooftopPage() {
                 />
               </Card>
 
-              {/* Tilt & Orientation + Certified Design Distinction */}
+              {/* Location-specific PVGIS Tilt & Orientation */}
               <Card tint className="space-y-3">
                 <div className="flex items-start gap-2.5">
                   <Compass size={18} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <h3 className="text-sm font-semibold text-[#111C16]">
-                      Tilt & orientation recommendation: {calc.tilt_recommendation.recommended_tilt_deg}° {calc.tilt_recommendation.recommended_orientation}
-                    </h3>
+                    <h2 className="text-sm font-semibold text-[#111C16]">
+                      Recommended tilt & orientation: {calc.tilt_recommendation.recommended_tilt_deg}° {calc.tilt_recommendation.recommended_orientation}
+                    </h2>
                     <p className="text-xs text-[#43564B] leading-relaxed">
                       {calc.tilt_recommendation.mysuru_reference_note}
                     </p>
                   </div>
                 </div>
-
                 <div className="rounded-lg bg-white/90 border border-[#0F3D26]/15 p-3 flex items-start gap-2 text-xs text-[#43564B]">
                   <Info size={15} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
                   <span>{calc.tilt_recommendation.design_disclaimer}</span>
                 </div>
+              </Card>
+
+              {/* Transparent Calculation Assumptions */}
+              <Card className="space-y-2.5">
+                <h2 className="text-sm font-semibold text-[#111C16]">
+                  How SolarWise estimated this
+                </h2>
+                <ul className="space-y-1.5 text-xs text-[#43564B]">
+                  {calc.assumptions?.map((line) => (
+                    <li key={line}>• {line}</li>
+                  ))}
+                  {calc.sunlight_note ? <li>• {calc.sunlight_note}</li> : null}
+                </ul>
               </Card>
 
               {/* Structural Safety Disclaimer */}
@@ -594,7 +553,7 @@ export function RooftopPage() {
           ) : (
             <Card>
               <div className="py-12 text-center text-sm text-[#5F7166]">
-                Calculating rooftop area, module layout, and PVGIS tilt angles...
+                Calculating rooftop capacity and PVGIS tilt for {location.city}...
               </div>
             </Card>
           )}

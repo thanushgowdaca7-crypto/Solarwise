@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
-from app.routers import assessments, health, locations, rooftop
+from app.routers import assessments, consumption, financial, health, locations, recommendations, rooftop
 
 settings = get_settings()
 
@@ -37,6 +37,9 @@ app.include_router(health.router, prefix="/api")
 app.include_router(assessments.router, prefix="/api")
 app.include_router(locations.router, prefix="/api")
 app.include_router(rooftop.router, prefix="/api")
+app.include_router(consumption.router, prefix="/api")
+app.include_router(recommendations.router, prefix="/api")
+app.include_router(financial.router, prefix="/api")
 
 
 @app.get("/")

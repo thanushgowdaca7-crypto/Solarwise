@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -22,59 +21,114 @@ import { AppShell } from '../components/layout/AppShell'
 import { RooftopLayoutPreview } from '../components/rooftop/RooftopLayoutPreview'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
-import { StatCard } from '../components/ui/StatCard'
 import { useAssessment } from '../context/useAssessment'
+import type { SystemConfigurationOption } from '../types/solar'
 import { formatIndianNumber } from '../utils/format'
 
-const MONTH_LABELS = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-]
+function SystemComparisonCard({
+  title,
+  option,
+  emptyNote,
+  highlighted = false,
+}: {
+  title: string
+  option: SystemConfigurationOption | null
+  emptyNote: string
+  highlighted?: boolean
+}) {
+  return (
+    <div
+      className={`rounded-xl border p-5 flex flex-col justify-between gap-4 ${
+        highlighted
+          ? 'bg-[#0F3D26] border-[#0F3D26] text-white'
+          : 'bg-white border-[#111C16]/12 text-[#111C16]'
+      }`}
+    >
+      <div className="space-y-1">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className={`text-xs font-semibold ${
+              highlighted ? 'text-[#D6EEDD]' : 'text-[#5F7166]'
+            }`}
+          >
+            {title}
+          </span>
+          {highlighted ? (
+            <span className="rounded-md bg-[#E8F5EC] px-2 py-0.5 text-[11px] font-semibold text-[#0F3D26]">
+              Best fit
+            </span>
+          ) : null}
+        </div>
+
+        {option ? (
+          <div className="pt-1">
+            <div className="text-2xl font-semibold tabular-nums tracking-tight">
+              {option.installed_kw.toFixed(2)} kW
+            </div>
+            <div
+              className={`text-xs mt-0.5 ${
+                highlighted ? 'text-[#BBE2C8]' : 'text-[#43564B]'
+              }`}
+            >
+              {option.panel_count} panels × {option.panel_wattage_w} W ({option.tier_label} tier)
+            </div>
+          </div>
+        ) : (
+          <p className="pt-2 text-xs text-[#5F7166] leading-relaxed">{emptyNote}</p>
+        )}
+      </div>
+
+      {option ? (
+        <dl
+          className={`space-y-2 pt-3 border-t text-xs ${
+            highlighted ? 'border-white/15' : 'border-[#111C16]/10'
+          }`}
+        >
+          <div className="flex justify-between gap-2">
+            <dt className={highlighted ? 'text-[#D6EEDD]' : 'text-[#5F7166]'}>
+              Est. monthly generation
+            </dt>
+            <dd className="font-mono-num font-medium">
+              {formatIndianNumber(option.monthly_generation_kwh)} kWh
+            </dd>
+          </div>
+          <div className="flex justify-between gap-2">
+            <dt className={highlighted ? 'text-[#D6EEDD]' : 'text-[#5F7166]'}>
+              Est. annual generation
+            </dt>
+            <dd className="font-mono-num font-medium">
+              {formatIndianNumber(option.annual_generation_kwh)} kWh
+            </dd>
+          </div>
+          <div className="flex justify-between gap-2">
+            <dt className={highlighted ? 'text-[#D6EEDD]' : 'text-[#5F7166]'}>
+              Consumption covered
+            </dt>
+            <dd className="font-mono-num font-semibold">
+              {option.consumption_covered_pct}%
+            </dd>
+          </div>
+        </dl>
+      ) : null}
+    </div>
+  )
+}
 
 export function RecommendationPage() {
   const navigate = useNavigate()
-  const { title, location, rooftop, consumption, rooftopCalculation } = useAssessment()
+  const { title, location, recommendationResult } = useAssessment()
 
-  const calc = rooftopCalculation
-
-  const monthlyChartData = useMemo(() => {
-    if (!calc) return []
-    const recKw = calc.consumption_comparison.has_consumption_data
-      ? calc.consumption_comparison.recommended_capacity_kw
-      : calc.theoretical_capacity_kw
-    const monthlyUsage = consumption.monthly_units_kwh
-
-    return MONTH_LABELS.map((month, idx) => {
-      const kwhPerKwp = calc.tilt_recommendation.monthly_yield_per_kwp[idx] ?? 120
-      return {
-        month,
-        solar_kwh: Math.round(kwhPerKwp * recKw),
-        usage_kwh: monthlyUsage,
-      }
-    })
-  }, [calc, consumption.monthly_units_kwh])
-
-  const activePanels = calc
-    ? calc.consumption_comparison.has_consumption_data
-      ? calc.consumption_comparison.recommended_panels
-      : calc.max_panels
-    : 0
-  const activeKw = calc
-    ? calc.consumption_comparison.has_consumption_data
-      ? calc.consumption_comparison.recommended_capacity_kw
-      : calc.theoretical_capacity_kw
-    : 0
+  const rec = recommendationResult
 
   return (
     <AppShell currentStep={4}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111C16]">
-            Solar capacity recommendation
+            Solar system recommendation
           </h1>
           <p className="mt-1 text-sm text-[#43564B]">
-            {title} · {location.city}, {location.state} ({location.discom}) ·{' '}
-            {calc ? `${calc.usable_area_m2.toFixed(1)} m² usable terrace` : `${rooftop.terrace_length_m} × ${rooftop.terrace_width_m} m terrace`}
+            {title} · {location.city}, {location.state} ({location.discom}) · Tailored to your roof space and electricity usage
           </p>
         </div>
         <Button onClick={() => navigate('/assess/financial')}>
@@ -83,59 +137,81 @@ export function RecommendationPage() {
         </Button>
       </div>
 
-      {calc ? (
+      {rec ? (
         <>
-          {/* Consumption vs Roof Capacity Banner */}
-          <div className="flex items-start sm:items-center gap-2.5 rounded-lg border border-[#0F3D26]/15 bg-[#E8F5EC] px-3.5 py-2.5 text-[13px] text-[#111C16]">
-            <Info size={16} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5 sm:mt-0" />
-            <span>{calc.consumption_comparison.comparison_summary}</span>
-          </div>
+          {/* Honest Solar Resource Warning if PVGIS was unavailable */}
+          {rec.solar_resource_warning ? (
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#D97706]/30 bg-[#FEF3C7]/60 px-4 py-3 text-xs text-[#111C16]">
+              <WarningCircle size={16} weight="regular" className="text-[#B45309] shrink-0 mt-0.5" />
+              <span>{rec.solar_resource_warning}</span>
+            </div>
+          ) : null}
 
-          {/* Four compact KPI stats */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <StatCard
-              label="Consumption-matched capacity"
-              value={`${activeKw.toFixed(2)} kW`}
-              context={`${activePanels} × ${calc.panel_wattage_w} W (${consumption.backup_required ? 'Hybrid' : 'On-Grid'})`}
-              highlight
-            />
-            <StatCard
-              label="Max roof theoretical capacity"
-              value={`${calc.theoretical_capacity_kw.toFixed(2)} kW`}
-              context={`Up to ${calc.max_panels} panels on ${calc.usable_area_m2.toFixed(1)} m² usable`}
-            />
-            <StatCard
-              label="Estimated annual generation"
-              value={`${formatIndianNumber(calc.consumption_comparison.estimated_annual_generation_kwh)} kWh`}
-              context={
-                calc.consumption_comparison.has_consumption_data
-                  ? `${calc.consumption_comparison.coverage_pct}% of ${formatIndianNumber(calc.consumption_comparison.annual_consumption_kwh)} kWh/yr demand`
-                  : `${calc.tilt_recommendation.specific_yield_kwh_per_kwp.toFixed(0)} kWh/kWp/yr yield`
-              }
-            />
-            <StatCard
-              label="Estimated occupied area"
-              value={`${calc.occupied_panel_area_m2.toFixed(1)} m²`}
-              context={`${calc.arrangement.summary_label}`}
-            />
-          </div>
+          {/* Plain-language recommendation explanation */}
+          <Card tint className="space-y-3">
+            <div className="flex items-start gap-2.5">
+              <CheckCircle size={20} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h2 className="text-base font-semibold text-[#111C16]">
+                  Why we recommend {rec.recommended_option.installed_kw.toFixed(2)} kW ({rec.recommended_option.panel_count} panels)
+                </h2>
+                <p className="text-sm text-[#111C16] leading-relaxed">
+                  {rec.explanation}
+                </p>
+              </div>
+            </div>
 
-          {/* Main Chart (8 cols) + Hardware & Tilt Stack (4 cols) */}
+            <ul className="grid grid-cols-1 gap-2 pt-2 border-t border-[#0F3D26]/12 sm:grid-cols-2 text-xs text-[#43564B]">
+              {rec.factors_summary.map((factor) => (
+                <li key={factor} className="flex items-start gap-1.5">
+                  <Info size={14} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+                  <span>{factor}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          {/* Three Comparison Cards: Small, Recommended, Larger */}
+          <section aria-labelledby="three-cards-heading" className="space-y-3">
+            <h2 id="three-cards-heading" className="text-lg font-semibold text-[#111C16]">
+              Compare system options
+            </h2>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <SystemComparisonCard
+                title="Small system"
+                option={rec.small_option}
+                emptyNote="Your recommended option is already the smallest feasible system size for your roof."
+              />
+              <SystemComparisonCard
+                title="Recommended system"
+                option={rec.recommended_option}
+                emptyNote=""
+                highlighted
+              />
+              <SystemComparisonCard
+                title="Larger system"
+                option={rec.larger_option}
+                emptyNote="Your recommended option already uses the maximum capacity that fits on your terrace."
+              />
+            </div>
+          </section>
+
+          {/* Monthly Chart (7 cols) + All Feasible Configurations Table (5 cols) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <Card className="lg:col-span-8 flex flex-col justify-between">
+            <Card className="lg:col-span-7 flex flex-col justify-between">
               <div className="mb-4">
                 <h2 className="text-base font-semibold text-[#111C16]">
                   Monthly solar generation vs electricity usage (kWh)
                 </h2>
                 <p className="text-xs text-[#5F7166]">
-                  Based on {activeKw.toFixed(2)} kW array at {calc.tilt_recommendation.recommended_tilt_deg}° {calc.tilt_recommendation.recommended_orientation} ({calc.tilt_recommendation.source === 'pvgis' ? 'PVGIS curve' : 'Latitude model'})
+                  {rec.recommended_option.installed_kw.toFixed(2)} kW recommended system at {rec.recommended_tilt_deg}° {rec.recommended_orientation} ({rec.solar_resource_source === 'pvgis' ? 'PVGIS satellite data' : 'Estimated resource'}, {rec.system_loss_pct}% system losses included)
                 </p>
               </div>
 
               <div className="h-[300px] sm:h-[340px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
-                    data={monthlyChartData}
+                    data={rec.monthly_generation_vs_usage}
                     margin={{ top: 14, right: 12, left: 0, bottom: 0 }}
                     barGap={4}
                   >
@@ -163,13 +239,13 @@ export function RecommendationPage() {
                     <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '12px' }} />
                     <Bar
                       dataKey="solar_kwh"
-                      name="Estimated solar output (kWh)"
+                      name="Solar generation (kWh)"
                       fill="#0F3D26"
                       radius={[4, 4, 0, 0]}
                     />
                     <Bar
                       dataKey="usage_kwh"
-                      name="Monthly usage target (kWh)"
+                      name="Your usage (kWh)"
                       fill="#9DC8AC"
                       radius={[4, 4, 0, 0]}
                     />
@@ -178,90 +254,78 @@ export function RecommendationPage() {
               </div>
             </Card>
 
-            <div className="lg:col-span-4 space-y-6">
-              <Card>
-                <h2 className="text-base font-semibold text-[#111C16] mb-4">
-                  Panel & arrangement details
+            <Card className="lg:col-span-5" padding="none">
+              <div className="p-5 border-b border-[#111C16]/10">
+                <h2 className="text-base font-semibold text-[#111C16]">
+                  All feasible sizes for your roof
                 </h2>
-                <dl className="space-y-2.5 text-sm">
-                  <div className="flex justify-between gap-3 border-b border-[#111C16]/8 pb-2">
-                    <dt className="text-[#5F7166]">Max panel count</dt>
-                    <dd className="font-mono-num font-medium text-[#111C16]">
-                      {calc.max_panels} ({activePanels} matched)
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-3 border-b border-[#111C16]/8 pb-2">
-                    <dt className="text-[#5F7166]">Module rating</dt>
-                    <dd className="font-mono-num font-medium text-[#111C16]">
-                      {calc.panel_wattage_w} W ({rooftop.panel_length_m} × {rooftop.panel_width_m} m)
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-3 border-b border-[#111C16]/8 pb-2">
-                    <dt className="text-[#5F7166]">Occupied area</dt>
-                    <dd className="font-mono-num font-medium text-[#111C16]">
-                      {calc.occupied_panel_area_m2.toFixed(1)} m²
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-[#5F7166]">Arrangement</dt>
-                    <dd className="text-right font-medium text-[#0F3D26]">
-                      {calc.arrangement.summary_label}
-                    </dd>
-                  </div>
-                </dl>
-              </Card>
-
-              <Card tint className="space-y-3">
-                <div className="flex items-start gap-2">
-                  <Compass size={18} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
-                  <div>
-                    <h2 className="text-sm font-semibold text-[#111C16]">
-                      Tilt & orientation: {calc.tilt_recommendation.recommended_tilt_deg}° {calc.tilt_recommendation.recommended_orientation}
-                    </h2>
-                    <p className="mt-1 text-xs text-[#43564B] leading-relaxed">
-                      {calc.tilt_recommendation.design_disclaimer}
-                    </p>
-                  </div>
-                </div>
-                <ul className="space-y-2 pt-2 border-t border-[#0F3D26]/12">
-                  <li className="flex items-start gap-2 text-xs text-[#43564B]">
-                    <CheckCircle size={15} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
-                    <span>
-                      Sanctioned load: {consumption.sanctioned_load_kw} kW ({consumption.connection_phase === 'single_phase' ? 'Single-phase' : 'Three-phase'})
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2 text-xs text-[#43564B]">
-                    <CheckCircle size={15} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
-                    <span>
-                      Usable roof: {calc.usable_area_m2.toFixed(1)} m² of {calc.total_terrace_area_m2.toFixed(1)} m² total terrace
-                    </span>
-                  </li>
-                </ul>
-              </Card>
-            </div>
+                <p className="text-xs text-[#5F7166] mt-0.5">
+                  Subject to your {rec.max_feasible_kw.toFixed(2)} kW ({rec.max_feasible_panels} panels) roof limit
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[#111C16]/10 bg-[#F6FAF7] text-[#5F7166]">
+                      <th className="py-2.5 px-4 font-medium">Size</th>
+                      <th className="py-2.5 px-3 text-right font-medium">Panels</th>
+                      <th className="py-2.5 px-3 text-right font-medium">kWh / yr</th>
+                      <th className="py-2.5 px-4 text-right font-medium">Covered</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#111C16]/8">
+                    {rec.all_feasible_options.map((opt) => (
+                      <tr
+                        key={opt.panel_count}
+                        className={opt.is_recommended ? 'bg-[#E8F5EC]/75 font-semibold' : ''}
+                      >
+                        <td className="py-2.5 px-4 text-[#111C16]">
+                          <span className="font-mono-num">{opt.installed_kw.toFixed(2)} kW</span>
+                          {opt.is_recommended ? (
+                            <span className="ml-1.5 text-[10px] text-[#0F3D26]">(Recommended)</span>
+                          ) : null}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono-num text-[#43564B]">
+                          {opt.panel_count}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono-num text-[#43564B]">
+                          {formatIndianNumber(opt.annual_generation_kwh)}
+                        </td>
+                        <td className="py-2.5 px-4 text-right font-mono-num text-[#0F3D26]">
+                          {opt.consumption_covered_pct}%
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
           </div>
 
-          {/* Rooftop layout preview + structural disclaimer */}
+          {/* Rooftop Layout Preview */}
           <Card>
             <RooftopLayoutPreview
-              layout={calc.layout_preview}
-              recommendedPanels={
-                calc.consumption_comparison.has_consumption_data
-                  ? calc.consumption_comparison.recommended_panels
-                  : undefined
-              }
+              layout={rec.layout_preview}
+              recommendedPanels={rec.recommended_option.panel_count}
             />
           </Card>
 
-          <div className="rounded-xl border border-[#111C16]/12 bg-white px-4 py-3 flex items-start gap-2.5 text-xs text-[#43564B]">
-            <WarningCircle size={16} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
-            <span>{calc.structural_disclaimer}</span>
+          {/* Disclaimers */}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-[#111C16]/12 bg-white px-4 py-3 flex items-start gap-2.5 text-xs text-[#43564B]">
+              <Compass size={16} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+              <span>{rec.design_disclaimer}</span>
+            </div>
+            <div className="rounded-xl border border-[#111C16]/12 bg-white px-4 py-3 flex items-start gap-2.5 text-xs text-[#43564B]">
+              <WarningCircle size={16} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+              <span>{rec.structural_disclaimer}</span>
+            </div>
           </div>
         </>
       ) : (
         <Card>
-          <div className="py-10 text-center text-sm text-[#5F7166]">
-            Loading rooftop dimension and PVGIS capacity analysis...
+          <div className="py-12 text-center text-sm text-[#5F7166]">
+            Running Solar Recommendation Engine for {location.city}...
           </div>
         </Card>
       )}

@@ -1,4 +1,5 @@
 import type {
+  ApplianceSelection,
   AssessmentSummary,
   ConsumptionInput,
   FinancialPayload,
@@ -24,6 +25,16 @@ export const DEFAULT_ROOFTOP: RooftopInput = {
   roof_type: 'rcc_flat',
   terrace_length_m: 12.0,
   terrace_width_m: 9.5,
+  no_obstacles: false,
+  obstacle_details: [
+    {
+      kind: 'water_tank',
+      height_m: 1.8,
+      distance_m: 0.5,
+      position: 'North',
+    },
+  ],
+  sunlight_level: 'mostly_sunny',
   manual_usable_area_m2: null,
   walkway_deduction_pct: 12.0,
   maintenance_deduction_pct: 8.0,
@@ -34,8 +45,83 @@ export const DEFAULT_ROOFTOP: RooftopInput = {
   preferred_orientation: 'Auto',
   existing_roof_slope_deg: 15.0,
   shading_level: 'unshaded',
-  obstructions: ['Overhead water tank', 'Parapet wall (3 ft)'],
+  obstructions: ['Overhead water tank'],
 }
+
+export const DEFAULT_APPLIANCES: ApplianceSelection[] = [
+  {
+    key: 'air_conditioner',
+    name: 'Air conditioner',
+    selected: false,
+    quantity: 1,
+    daily_hours: 6,
+    wattage_w: 1500,
+    hint: '1.5 Ton AC (~1,500 W)',
+  },
+  {
+    key: 'refrigerator',
+    name: 'Refrigerator',
+    selected: true,
+    quantity: 1,
+    daily_hours: 14,
+    wattage_w: 150,
+    hint: 'Active compressor hours (~150 W)',
+  },
+  {
+    key: 'fans',
+    name: 'Fans',
+    selected: true,
+    quantity: 3,
+    daily_hours: 10,
+    wattage_w: 75,
+    hint: 'Ceiling fans (~75 W each)',
+  },
+  {
+    key: 'lights',
+    name: 'Lights',
+    selected: true,
+    quantity: 6,
+    daily_hours: 6,
+    wattage_w: 18,
+    hint: 'LED bulbs / tubes (~18 W each)',
+  },
+  {
+    key: 'television',
+    name: 'Television',
+    selected: false,
+    quantity: 1,
+    daily_hours: 4,
+    wattage_w: 110,
+    hint: 'LED TV (~110 W)',
+  },
+  {
+    key: 'water_pump',
+    name: 'Water pump',
+    selected: false,
+    quantity: 1,
+    daily_hours: 1,
+    wattage_w: 750,
+    hint: '1 HP sump/bore pump (~750 W)',
+  },
+  {
+    key: 'washing_machine',
+    name: 'Washing machine',
+    selected: false,
+    quantity: 1,
+    daily_hours: 1,
+    wattage_w: 500,
+    hint: 'Washer (~500 W)',
+  },
+  {
+    key: 'air_cooler',
+    name: 'Air cooler',
+    selected: false,
+    quantity: 1,
+    daily_hours: 6,
+    wattage_w: 200,
+    hint: 'Room air cooler (~200 W)',
+  },
+]
 
 export const DEFAULT_CONSUMPTION: ConsumptionInput = {
   monthly_bill_inr: 6200,
@@ -45,6 +131,14 @@ export const DEFAULT_CONSUMPTION: ConsumptionInput = {
   connection_phase: 'three_phase',
   daytime_usage_share_pct: 48,
   backup_required: false,
+  input_mode: 'bill',
+  consumer_type: 'residential',
+  bill_knows_units: true,
+  tariff_supplied: true,
+  seasonal_variation: 'steady',
+  monthly_records: [],
+  appliances: DEFAULT_APPLIANCES,
+  uploaded_bill_name: null,
 }
 
 export const FALLBACK_REFERENCE_CITIES: ReferenceCity[] = [

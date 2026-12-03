@@ -1,9 +1,11 @@
 import { createContext } from 'react'
 import type {
   AssessmentDetail,
+  ConsumptionCalculationResult,
   ConsumptionInput,
   LocationInput,
   PvgisTiltResponse,
+  RecommendationCalculationResult,
   RooftopCalculationResult,
   RooftopInput,
 } from '../types/solar'
@@ -14,7 +16,9 @@ export interface AssessmentContextValue {
   location: LocationInput
   rooftop: RooftopInput
   consumption: ConsumptionInput
+  consumptionCalculation: ConsumptionCalculationResult | null
   rooftopCalculation: RooftopCalculationResult | null
+  recommendationResult: RecommendationCalculationResult | null
   pvgisEstimate: PvgisTiltResponse | null
   storageMode: 'supabase' | 'local_fallback' | null
   calculatingRooftop: boolean
