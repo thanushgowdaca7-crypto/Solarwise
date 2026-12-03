@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --sw-bg: #F6FAF7;
+  --sw-surface: #FFFFFF;
+  --sw-surface-tint: #E8F5EC;
+  --sw-surface-tint-strong: #D6EEDD;
+  --sw-green-dark: #0F3D26;
+  --sw-green-mid: #166534;
+  --sw-green-light: #4FA36C;
+  --sw-text-primary: #111C16;
+  --sw-text-secondary: #43564B;
+  --sw-text-muted: #5F7166;
+  --sw-border: rgba(17, 28, 22, 0.10);
+  --sw-border-strong: rgba(15, 61, 38, 0.22);
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--sw-bg);
+    color: var(--sw-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--sw-bg);
+    color: var(--sw-text-primary);
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep Leaflet map controls inside the quiet botanical palette */
+.leaflet-container {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #EEF4EF;
+  z-index: 1;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+}
