@@ -25,16 +25,16 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#111C16]/10 bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-[#122019]/10 bg-[#FFFDF8]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-[#111C16] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D26]/40 rounded-lg py-1"
+          className="flex items-center gap-2 text-[#122019] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5A36]/40 rounded-lg py-1"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F3D26] text-[#E8F5EC]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0E2419] text-[#86D4A7]">
             <SunDim size={18} weight="regular" />
           </span>
-          <span className="text-[17px] font-semibold tracking-tight">SolarWise</span>
+          <span className="text-[17px] font-semibold tracking-tight">SolarWise.</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
@@ -43,10 +43,10 @@ export function Navbar() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `px-3 py-1.5 rounded-lg text-[14px] font-medium whitespace-nowrap transition-colors duration-150 ${
+                `px-3.5 py-1.5 rounded-full text-[14px] font-medium whitespace-nowrap transition-colors duration-150 ${
                   isActive
-                    ? 'bg-[#E8F5EC] text-[#0F3D26]'
-                    : 'text-[#43564B] hover:text-[#111C16] hover:bg-[#F6FAF7]'
+                    ? 'bg-[#E7F3EB] text-[#0F5A36]'
+                    : 'text-[#415449] hover:text-[#122019] hover:bg-[#EFECE2]'
                 }`
               }
             >
@@ -57,7 +57,7 @@ export function Navbar() {
 
         <div className="hidden lg:flex items-center gap-3">
           <Button size="sm" onClick={handleNewAssessment}>
-            <Plus size={16} weight="regular" />
+            <Plus size={15} weight="regular" />
             New assessment
           </Button>
         </div>
@@ -65,7 +65,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#111C16]/12 bg-white text-[#111C16] hover:bg-[#E8F5EC]"
+          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111613]/12 bg-white text-[#111613] hover:bg-[#EAF6EE]"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
         >
@@ -74,7 +74,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="lg:hidden border-t border-[#111C16]/10 bg-white px-4 py-4">
+        <div className="lg:hidden border-t border-[#111613]/10 bg-white px-4 py-4">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <NavLink
@@ -82,10 +82,10 @@ export function Navbar() {
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                  `px-3.5 py-2.5 rounded-full text-sm font-medium transition-colors duration-150 ${
                     isActive
-                      ? 'bg-[#E8F5EC] text-[#0F3D26]'
-                      : 'text-[#43564B] hover:text-[#111C16] hover:bg-[#F6FAF7]'
+                      ? 'bg-[#EAF6EE] text-[#15803D]'
+                      : 'text-[#4A5550] hover:text-[#111613] hover:bg-[#F7F9F8]'
                   }`
                 }
               >
@@ -93,9 +93,9 @@ export function Navbar() {
               </NavLink>
             ))}
           </nav>
-          <div className="mt-4 pt-3 border-t border-[#111C16]/10">
+          <div className="mt-4 pt-3 border-t border-[#111613]/10">
             <Button className="w-full" onClick={handleNewAssessment}>
-              <Plus size={16} weight="regular" />
+              <Plus size={15} weight="regular" />
               New assessment
             </Button>
           </div>

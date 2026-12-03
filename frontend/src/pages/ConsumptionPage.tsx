@@ -92,10 +92,10 @@ export function ConsumptionPage() {
   return (
     <AppShell currentStep={3}>
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111C16]">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#122019]">
           Electricity consumption
         </h1>
-        <p className="text-sm text-[#43564B]">
+        <p className="text-sm text-[#415449]">
           Enter details from your electricity bill or estimate monthly usage from your household or business appliances.
         </p>
       </div>
@@ -107,24 +107,24 @@ export function ConsumptionPage() {
           onClick={() => setConsumption({ ...consumption, input_mode: 'bill' })}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition-colors cursor-pointer ${
             consumption.input_mode === 'bill'
-              ? 'border-[#0F3D26] bg-[#E8F5EC]'
-              : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+              ? 'border-[#0F5A36] bg-[#E7F3EB]'
+              : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
           }`}
         >
           <span
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
               consumption.input_mode === 'bill'
-                ? 'bg-[#0F3D26] text-white'
-                : 'bg-[#F6FAF7] text-[#0F3D26] border border-[#111C16]/10'
+                ? 'bg-[#0F5A36] text-white'
+                : 'bg-[#FBF7EE] text-[#0F5A36] border border-[#122019]/10'
             }`}
           >
             <Receipt size={20} weight="regular" />
           </span>
           <div>
-            <div className="text-sm font-semibold text-[#111C16]">
+            <div className="text-sm font-semibold text-[#122019]">
               Option 1: Enter electricity bill details
             </div>
-            <p className="mt-1 text-xs text-[#43564B] leading-relaxed">
+            <p className="mt-1 text-xs text-[#415449] leading-relaxed">
               Use actual kWh units from your DISCOM bill, add multiple months, or enter your bill amount.
             </p>
           </div>
@@ -135,24 +135,24 @@ export function ConsumptionPage() {
           onClick={() => setConsumption({ ...consumption, input_mode: 'appliances' })}
           className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition-colors cursor-pointer ${
             consumption.input_mode === 'appliances'
-              ? 'border-[#0F3D26] bg-[#E8F5EC]'
-              : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+              ? 'border-[#0F5A36] bg-[#E7F3EB]'
+              : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
           }`}
         >
           <span
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
               consumption.input_mode === 'appliances'
-                ? 'bg-[#0F3D26] text-white'
-                : 'bg-[#F6FAF7] text-[#0F3D26] border border-[#111C16]/10'
+                ? 'bg-[#0F5A36] text-white'
+                : 'bg-[#FBF7EE] text-[#0F5A36] border border-[#122019]/10'
             }`}
           >
             <Plug size={20} weight="regular" />
           </span>
           <div>
-            <div className="text-sm font-semibold text-[#111C16]">
+            <div className="text-sm font-semibold text-[#122019]">
               Option 2: Estimate using appliances
             </div>
-            <p className="mt-1 text-xs text-[#43564B] leading-relaxed">
+            <p className="mt-1 text-xs text-[#415449] leading-relaxed">
               Select everyday appliances like AC, fridge, fans, and lights with quantity and daily hours.
             </p>
           </div>
@@ -166,7 +166,7 @@ export function ConsumptionPage() {
             {/* Consumer type: Residential or Commercial */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <span className="block text-sm font-medium text-[#111C16] mb-2">
+                <span className="block text-sm font-medium text-[#122019] mb-2">
                   Consumer type
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -175,8 +175,8 @@ export function ConsumptionPage() {
                     onClick={() => handleConsumerTypeChange('residential')}
                     className={`flex items-center justify-center gap-1.5 h-10 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
                       consumption.consumer_type === 'residential'
-                        ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                        : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
+                        ? 'border-[#0F5A36] bg-[#0F5A36] text-white'
+                        : 'border-[#122019]/15 bg-white text-[#415449] hover:bg-[#E7F3EB]'
                     }`}
                   >
                     <HouseLine size={16} weight="regular" />
@@ -187,8 +187,8 @@ export function ConsumptionPage() {
                     onClick={() => handleConsumerTypeChange('commercial')}
                     className={`flex items-center justify-center gap-1.5 h-10 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
                       consumption.consumer_type === 'commercial'
-                        ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                        : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
+                        ? 'border-[#0F5A36] bg-[#0F5A36] text-white'
+                        : 'border-[#122019]/15 bg-white text-[#415449] hover:bg-[#E7F3EB]'
                     }`}
                   >
                     <Buildings size={16} weight="regular" />
@@ -224,8 +224,8 @@ export function ConsumptionPage() {
             {consumption.input_mode === 'bill' ? (
               <div className="space-y-5">
                 {/* Explicit units vs bill-only choice */}
-                <div className="rounded-xl border border-[#111C16]/10 bg-[#F6FAF7] p-4 space-y-3">
-                  <span className="block text-sm font-medium text-[#111C16]">
+                <div className="rounded-xl border border-[#122019]/10 bg-[#FBF7EE] p-4 space-y-3">
+                  <span className="block text-sm font-medium text-[#122019]">
                     Do you know your monthly electricity units (kWh)?
                   </span>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -243,8 +243,8 @@ export function ConsumptionPage() {
                       }
                       className={`rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
                         consumption.bill_knows_units
-                          ? 'border-[#0F3D26] bg-white text-[#0F3D26]'
-                          : 'border-[#111C16]/10 bg-transparent text-[#43564B] hover:bg-white'
+                          ? 'border-[#0F5A36] bg-white text-[#0F5A36]'
+                          : 'border-[#122019]/10 bg-transparent text-[#415449] hover:bg-white'
                       }`}
                     >
                       Yes, I have kWh units from my bill
@@ -259,8 +259,8 @@ export function ConsumptionPage() {
                       }
                       className={`rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
                         !consumption.bill_knows_units
-                          ? 'border-[#0F3D26] bg-white text-[#0F3D26]'
-                          : 'border-[#111C16]/10 bg-transparent text-[#43564B] hover:bg-white'
+                          ? 'border-[#0F5A36] bg-white text-[#0F5A36]'
+                          : 'border-[#122019]/10 bg-transparent text-[#415449] hover:bg-white'
                       }`}
                     >
                       I only know my bill amount (₹)
@@ -319,8 +319,8 @@ export function ConsumptionPage() {
 
                 {/* Tariff disclosure when user only knows bill amount */}
                 {!consumption.bill_knows_units ? (
-                  <div className="rounded-xl border border-[#111C16]/12 bg-white p-4 space-y-3">
-                    <label className="flex items-center gap-2.5 text-sm font-medium text-[#111C16] cursor-pointer">
+                  <div className="rounded-xl border border-[#122019]/12 bg-white p-4 space-y-3">
+                    <label className="flex items-center gap-2.5 text-sm font-medium text-[#122019] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={consumption.tariff_supplied}
@@ -330,7 +330,7 @@ export function ConsumptionPage() {
                             tariff_supplied: e.target.checked,
                           })
                         }
-                        className="h-4 w-4 accent-[#0F3D26] rounded"
+                        className="h-4 w-4 accent-[#0F5A36] rounded"
                       />
                       I know my electricity tariff (₹ per kWh)
                     </label>
@@ -358,8 +358,8 @@ export function ConsumptionPage() {
                         />
                       </FormField>
                     ) : (
-                      <div className="flex items-start gap-2 rounded-lg bg-[#E8F5EC] p-3 text-xs text-[#111C16]">
-                        <Info size={15} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-2 rounded-lg bg-[#E7F3EB] p-3 text-xs text-[#122019]">
+                        <Info size={15} weight="regular" className="text-[#0F5A36] shrink-0 mt-0.5" />
                         <span>
                           Without kWh units or tariff information, monthly electricity units are marked as an estimate using an indicative {consumption.consumer_type} tariff until tariff details are supplied.
                         </span>
@@ -378,13 +378,13 @@ export function ConsumptionPage() {
                 />
 
                 {/* Optional Bill Upload (Future OCR enhancement, no OCR yet) */}
-                <div className="rounded-xl border border-dashed border-[#111C16]/20 bg-[#F6FAF7] p-4 space-y-2">
+                <div className="rounded-xl border border-dashed border-[#122019]/20 bg-[#FBF7EE] p-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-sm font-medium text-[#111C16]">
-                      <UploadSimple size={16} weight="regular" className="text-[#0F3D26]" />
+                    <div className="flex items-center gap-2 text-sm font-medium text-[#122019]">
+                      <UploadSimple size={16} weight="regular" className="text-[#0F5A36]" />
                       Upload electricity bill (optional future enhancement)
                     </div>
-                    <label className="inline-flex h-8 items-center rounded-lg border border-[#111C16]/15 bg-white px-3 text-xs font-medium text-[#111C16] hover:bg-[#E8F5EC] cursor-pointer transition-colors">
+                    <label className="inline-flex h-8 items-center rounded-lg border border-[#122019]/15 bg-white px-3 text-xs font-medium text-[#122019] hover:bg-[#E7F3EB] cursor-pointer transition-colors">
                       Choose file
                       <input
                         type="file"
@@ -395,8 +395,8 @@ export function ConsumptionPage() {
                     </label>
                   </div>
                   {consumption.uploaded_bill_name ? (
-                    <div className="flex items-center justify-between rounded-lg bg-white border border-[#111C16]/10 px-3 py-2 text-xs">
-                      <span className="font-mono-num text-[#0F3D26] truncate">
+                    <div className="flex items-center justify-between rounded-lg bg-white border border-[#122019]/10 px-3 py-2 text-xs">
+                      <span className="font-mono-num text-[#0F5A36] truncate">
                         Attached: {consumption.uploaded_bill_name}
                       </span>
                       <button
@@ -404,14 +404,14 @@ export function ConsumptionPage() {
                         onClick={() =>
                           setConsumption({ ...consumption, uploaded_bill_name: null })
                         }
-                        className="text-[#5F7166] hover:text-[#111C16] cursor-pointer"
+                        className="text-[#5F7367] hover:text-[#122019] cursor-pointer"
                         aria-label="Remove uploaded bill"
                       >
                         <X size={14} weight="regular" />
                       </button>
                     </div>
                   ) : (
-                    <p className="text-xs text-[#5F7166]">
+                    <p className="text-xs text-[#5F7367]">
                       Attach a PDF or photo of your bill for reference. Automatic OCR bill reading is planned as a future enhancement.
                     </p>
                   )}
@@ -422,10 +422,10 @@ export function ConsumptionPage() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-sm font-semibold text-[#111C16]">
+                    <h2 className="text-sm font-semibold text-[#122019]">
                       Select appliances used on this meter
                     </h2>
-                    <p className="text-xs text-[#5F7166]">
+                    <p className="text-xs text-[#5F7367]">
                       Click any appliance card to set quantity and daily running hours.
                     </p>
                   </div>
@@ -464,7 +464,7 @@ export function ConsumptionPage() {
             )}
 
             {/* Connection & Load Parameters */}
-            <div className="pt-4 border-t border-[#111C16]/10 space-y-4">
+            <div className="pt-4 border-t border-[#122019]/10 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FormField
                   label="Sanctioned load (kW)"
@@ -505,15 +505,15 @@ export function ConsumptionPage() {
                 </FormField>
               </div>
 
-              <div className="rounded-lg border border-[#111C16]/10 bg-[#F6FAF7] p-3.5 space-y-2">
+              <div className="rounded-lg border border-[#122019]/10 bg-[#FBF7EE] p-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="daytime-share"
-                    className="text-xs font-medium text-[#111C16]"
+                    className="text-xs font-medium text-[#122019]"
                   >
                     Daytime usage share (9 AM – 5 PM)
                   </label>
-                  <span className="font-mono-num text-xs font-semibold text-[#0F3D26]">
+                  <span className="font-mono-num text-xs font-semibold text-[#0F5A36]">
                     {consumption.daytime_usage_share_pct}%
                   </span>
                 </div>
@@ -529,12 +529,12 @@ export function ConsumptionPage() {
                       daytime_usage_share_pct: Number(e.target.value),
                     })
                   }
-                  className="w-full accent-[#0F3D26] cursor-pointer"
+                  className="w-full accent-[#0F5A36] cursor-pointer"
                 />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#111C16]/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-3 border-t border-[#122019]/10 flex flex-wrap items-center justify-between gap-3">
               <Button variant="ghost" onClick={() => navigate('/assess/rooftop')}>
                 <ArrowLeft size={16} weight="regular" />
                 Back to rooftop
@@ -567,21 +567,21 @@ export function ConsumptionPage() {
               </div>
 
               {/* Status explanation (Actual vs Estimate) */}
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#0F3D26]/15 bg-[#E8F5EC] px-4 py-3 text-xs text-[#111C16]">
-                <Info size={16} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#0F5A36]/15 bg-[#E7F3EB] px-4 py-3 text-xs text-[#122019]">
+                <Info size={16} weight="regular" className="text-[#0F5A36] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <div className="font-semibold">{calc.consumption_status_label}</div>
-                  <p className="text-[#43564B] leading-relaxed">{calc.status_note}</p>
+                  <p className="text-[#415449] leading-relaxed">{calc.status_note}</p>
                 </div>
               </div>
 
               {/* Simple Consumption Graph */}
               <Card>
                 <div className="mb-3">
-                  <h2 className="text-base font-semibold text-[#111C16]">
+                  <h2 className="text-base font-semibold text-[#122019]">
                     Monthly consumption profile (kWh)
                   </h2>
-                  <p className="text-xs text-[#5F7166]">
+                  <p className="text-xs text-[#5F7367]">
                     {consumption.input_mode === 'bill' && consumption.monthly_records.length >= 2
                       ? 'Based on your entered monthly bill records'
                       : '12-month profile reflecting your seasonal variation setting'}
@@ -596,13 +596,13 @@ export function ConsumptionPage() {
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4ECE6" />
                       <XAxis
                         dataKey="month"
-                        tick={{ fill: '#5F7166', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                        tick={{ fill: '#5F7367', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                         axisLine={{ stroke: '#D7E2DA' }}
                         tickLine={false}
                       />
                       <YAxis
                         width={42}
-                        tick={{ fill: '#5F7166', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                        tick={{ fill: '#5F7367', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                         axisLine={false}
                         tickLine={false}
                       />
@@ -617,7 +617,7 @@ export function ConsumptionPage() {
                       />
                       <Bar
                         dataKey="kwh"
-                        fill={calc.is_estimated ? '#4FA36C' : '#0F3D26'}
+                        fill={calc.is_estimated ? '#4FA36C' : '#0F5A36'}
                         radius={[4, 4, 0, 0]}
                       />
                     </BarChart>
@@ -628,7 +628,7 @@ export function ConsumptionPage() {
               {/* Appliance-wise Energy Contribution (Option 2) */}
               {consumption.input_mode === 'appliances' ? (
                 <Card>
-                  <h2 className="text-base font-semibold text-[#111C16] mb-3">
+                  <h2 className="text-base font-semibold text-[#122019] mb-3">
                     Appliance-wise energy contribution
                   </h2>
                   {calc.appliance_breakdown.length > 0 ? (
@@ -636,16 +636,16 @@ export function ConsumptionPage() {
                       {calc.appliance_breakdown.map((row) => (
                         <div key={row.key} className="space-y-1">
                           <div className="flex items-center justify-between gap-2 text-xs">
-                            <span className="font-medium text-[#111C16]">
+                            <span className="font-medium text-[#122019]">
                               {row.name} ({row.quantity} × {row.daily_hours}h)
                             </span>
-                            <span className="font-mono-num text-[#43564B]">
+                            <span className="font-mono-num text-[#415449]">
                               {row.monthly_kwh} kWh ({row.share_pct}%)
                             </span>
                           </div>
-                          <div className="h-2 w-full rounded-full bg-[#E8F5EC] overflow-hidden">
+                          <div className="h-2 w-full rounded-full bg-[#E7F3EB] overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-[#0F3D26]"
+                              className="h-full rounded-full bg-[#0F5A36]"
                               style={{ width: `${row.share_pct}%` }}
                             />
                           </div>
@@ -653,7 +653,7 @@ export function ConsumptionPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#5F7166]">
+                    <p className="text-xs text-[#5F7367]">
                       Select one or more appliance cards on the left to view energy contribution.
                     </p>
                   )}
@@ -662,27 +662,27 @@ export function ConsumptionPage() {
 
               {/* Connected Rooftop vs Consumption Check */}
               <Card tint>
-                <h2 className="text-sm font-semibold text-[#111C16]">
+                <h2 className="text-sm font-semibold text-[#122019]">
                   Roof vs consumption check
                 </h2>
                 <dl className="mt-3 space-y-2 text-xs">
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#43564B]">Site & DISCOM</dt>
-                    <dd className="font-medium text-[#111C16]">
+                    <dt className="text-[#415449]">Site & DISCOM</dt>
+                    <dd className="font-medium text-[#122019]">
                       {location.city} ({location.discom})
                     </dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#43564B]">Max roof capacity</dt>
-                    <dd className="font-mono-num font-semibold text-[#0F3D26]">
+                    <dt className="text-[#415449]">Max roof capacity</dt>
+                    <dd className="font-mono-num font-semibold text-[#0F5A36]">
                       {rooftopCalculation
                         ? `${rooftopCalculation.theoretical_capacity_kw.toFixed(2)} kW (${rooftopCalculation.max_panels} panels)`
                         : 'Calculating...'}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#43564B]">Demand target</dt>
-                    <dd className="font-mono-num font-medium text-[#111C16]">
+                    <dt className="text-[#415449]">Demand target</dt>
+                    <dd className="font-mono-num font-medium text-[#122019]">
                       {rooftopCalculation
                         ? `${rooftopCalculation.consumption_comparison.consumption_target_kw.toFixed(2)} kW`
                         : '—'}
@@ -690,7 +690,7 @@ export function ConsumptionPage() {
                   </div>
                 </dl>
                 {rooftopCalculation ? (
-                  <p className="mt-3 pt-2.5 border-t border-[#0F3D26]/12 text-xs text-[#43564B] leading-relaxed">
+                  <p className="mt-3 pt-2.5 border-t border-[#0F5A36]/12 text-xs text-[#415449] leading-relaxed">
                     {rooftopCalculation.consumption_comparison.comparison_summary}
                   </p>
                 ) : null}
@@ -698,7 +698,7 @@ export function ConsumptionPage() {
             </>
           ) : (
             <Card>
-              <div className="py-12 text-center text-sm text-[#5F7166]">
+              <div className="py-12 text-center text-sm text-[#5F7367]">
                 Calculating electricity consumption summary...
               </div>
             </Card>

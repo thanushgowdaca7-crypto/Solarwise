@@ -69,8 +69,8 @@ export function ApplianceSelectorGrid({
             key={item.key}
             className={`rounded-xl border p-4 transition-colors duration-150 ${
               item.selected
-                ? 'border-[#0F3D26] bg-[#E8F5EC]/65'
-                : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                ? 'border-[#0F5A36] bg-[#E7F3EB]/65'
+                : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
             }`}
           >
             <button
@@ -82,17 +82,17 @@ export function ApplianceSelectorGrid({
                 <span
                   className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                     item.selected
-                      ? 'bg-[#0F3D26] text-white'
-                      : 'bg-[#F6FAF7] text-[#43564B] border border-[#111C16]/10'
+                      ? 'bg-[#0F5A36] text-white'
+                      : 'bg-[#FBF7EE] text-[#415449] border border-[#122019]/10'
                   }`}
                 >
                   <Icon size={16} weight="regular" />
                 </span>
                 <div>
-                  <div className="text-sm font-semibold text-[#111C16]">
+                  <div className="text-sm font-semibold text-[#122019]">
                     {item.name}
                   </div>
-                  <div className="text-xs text-[#5F7166]">
+                  <div className="text-xs text-[#5F7367]">
                     {item.hint ?? `${item.wattage_w} W`}
                   </div>
                 </div>
@@ -101,8 +101,8 @@ export function ApplianceSelectorGrid({
               <span
                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
                   item.selected
-                    ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                    : 'border-[#111C16]/20 bg-white text-transparent'
+                    ? 'border-[#0F5A36] bg-[#0F5A36] text-white'
+                    : 'border-[#122019]/20 bg-white text-transparent'
                 }`}
                 aria-hidden="true"
               >
@@ -111,10 +111,10 @@ export function ApplianceSelectorGrid({
             </button>
 
             {item.selected ? (
-              <div className="mt-3.5 pt-3 border-t border-[#0F3D26]/12 space-y-2.5">
+              <div className="mt-3.5 pt-3 border-t border-[#0F5A36]/12 space-y-2.5">
                 <div className="grid grid-cols-2 gap-2.5">
                   <label className="flex flex-col gap-1">
-                    <span className="text-[11px] font-medium text-[#43564B]">
+                    <span className="text-[11px] font-medium text-[#415449]">
                       Quantity
                     </span>
                     <TextInput
@@ -131,7 +131,7 @@ export function ApplianceSelectorGrid({
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="text-[11px] font-medium text-[#43564B]">
+                    <span className="text-[11px] font-medium text-[#415449]">
                       Daily usage (hrs)
                     </span>
                     <TextInput
@@ -153,8 +153,8 @@ export function ApplianceSelectorGrid({
                   </label>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#5F7166]">Est. monthly usage</span>
-                  <span className="font-mono-num font-semibold text-[#0F3D26]">
+                  <span className="text-[#5F7367]">Est. monthly usage</span>
+                  <span className="font-mono-num font-semibold text-[#0F5A36]">
                     {estKwh} kWh / mo
                   </span>
                 </div>

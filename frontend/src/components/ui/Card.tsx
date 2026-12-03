@@ -22,10 +22,10 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-xl border ${
+      className={`rounded-2xl border ${
         tint
-          ? 'bg-[#E8F5EC] border-[#0F3D26]/15'
-          : 'bg-white border-[#111C16]/10 shadow-[0_1px_2px_rgba(17,28,22,0.04)]'
+          ? 'bg-[#E7F3EB] border-[#0F5A36]/22'
+          : 'bg-[#FFFDF8] border-[#122019]/10 shadow-[0_2px_10px_rgba(35,23,16,0.04)]'
       } ${paddingClasses[padding]} ${className}`}
     >
       {children}

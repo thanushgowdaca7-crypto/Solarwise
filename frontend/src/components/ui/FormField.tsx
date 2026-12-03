@@ -19,7 +19,7 @@ export function FormField({
     <div className="flex flex-col gap-2">
       <label
         htmlFor={htmlFor}
-        className="text-sm font-medium text-[#111C16]"
+        className="text-sm font-medium text-[#122019]"
       >
         {label}
       </label>
@@ -29,14 +29,14 @@ export function FormField({
           {errorText}
         </p>
       ) : helperText ? (
-        <p className="text-xs text-[#5F7166]">{helperText}</p>
+        <p className="text-xs text-[#5F7367]">{helperText}</p>
       ) : null}
     </div>
   )
 }
 
 const controlBase =
-  'h-10 w-full rounded-lg border border-[#111C16]/15 bg-white px-3 text-sm text-[#111C16] placeholder:text-[#5F7166]/80 transition-colors duration-150 focus:border-[#0F3D26] focus:outline-none focus:ring-2 focus:ring-[#0F3D26]/20'
+  'h-10 w-full rounded-lg border border-[#122019]/15 bg-[#FEFBF3] px-3 text-sm text-[#122019] placeholder:text-[#5F7367]/80 transition-colors duration-150 focus:border-[#0F5A36] focus:outline-none focus:ring-2 focus:ring-[#0F5A36]/20'
 
 export function TextInput({
   className = '',

@@ -38,20 +38,20 @@ export function RooftopLayoutPreview({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#111C16]">
+          <h3 className="text-sm font-semibold text-[#122019]">
             Rooftop layout preview
           </h3>
-          <p className="text-xs text-[#5F7166]">
+          <p className="text-xs text-[#5F7367]">
             Approximate panel arrangement, access walkways, obstacles, and potential shadow areas
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#111C16]/12 bg-[#F6FAF7] px-2.5 py-1 text-xs font-medium text-[#0F3D26]">
+        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#122019]/12 bg-[#FBF7EE] px-2.5 py-1 text-xs font-medium text-[#0F5A36]">
           <Compass size={14} weight="regular" />
           Facing {layout.orientation_label}
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#111C16]/10 bg-[#F6FAF7] p-3 overflow-x-auto">
+      <div className="rounded-xl border border-[#122019]/10 bg-[#FBF7EE] p-3 overflow-x-auto">
         <svg
           viewBox={`0 0 ${svgW} ${svgH}`}
           className="w-full h-auto max-h-[340px] mx-auto block"
@@ -64,14 +64,14 @@ export function RooftopLayoutPreview({
             y1={16}
             x2={padLeft + roofW}
             y2={16}
-            stroke="#5F7166"
+            stroke="#5F7367"
             strokeWidth={1}
           />
           <text
             x={padLeft + roofW / 2}
             y={12}
             textAnchor="middle"
-            fill="#111C16"
+            fill="#122019"
             fontSize="11"
             fontFamily="JetBrains Mono, monospace"
           >
@@ -84,14 +84,14 @@ export function RooftopLayoutPreview({
             y1={padTop}
             x2={22}
             y2={padTop + roofH}
-            stroke="#5F7166"
+            stroke="#5F7367"
             strokeWidth={1}
           />
           <text
             x={16}
             y={padTop + roofH / 2}
             textAnchor="middle"
-            fill="#111C16"
+            fill="#122019"
             fontSize="11"
             fontFamily="JetBrains Mono, monospace"
             transform={`rotate(-90 16 ${padTop + roofH / 2})`}
@@ -106,8 +106,8 @@ export function RooftopLayoutPreview({
             width={roofW}
             height={roofH}
             rx={4}
-            fill="#E8F5EC"
-            stroke="#0F3D26"
+            fill="#E7F3EB"
+            stroke="#0F5A36"
             strokeWidth={1.5}
           />
 
@@ -164,7 +164,7 @@ export function RooftopLayoutPreview({
                   height={zh}
                   rx={3}
                   fill="#E4E9E5"
-                  stroke="#5F7166"
+                  stroke="#5F7367"
                   strokeWidth={1}
                   strokeDasharray="3 2"
                 />
@@ -173,7 +173,7 @@ export function RooftopLayoutPreview({
                     x={zx + zw / 2}
                     y={zy + zh / 2 + 3}
                     textAnchor="middle"
-                    fill="#43564B"
+                    fill="#415449"
                     fontSize="9.5"
                   >
                     Access
@@ -197,8 +197,8 @@ export function RooftopLayoutPreview({
                   width={ow}
                   height={oh}
                   rx={3}
-                  fill="#43564B"
-                  stroke="#111C16"
+                  fill="#415449"
+                  stroke="#122019"
                   strokeWidth={1}
                 />
                 {ow > 44 && oh > 18 ? (
@@ -235,7 +235,7 @@ export function RooftopLayoutPreview({
                   width={pw}
                   height={ph}
                   rx={2}
-                  fill={isMatched ? '#0F3D26' : '#3C7A57'}
+                  fill={isMatched ? '#0F5A36' : '#3C7A57'}
                   stroke="#FFFFFF"
                   strokeWidth={0.8}
                 />
@@ -246,18 +246,18 @@ export function RooftopLayoutPreview({
       </div>
 
       {/* Plain-English homeowner legend */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#43564B]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#415449]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-[3px] bg-[#0F3D26]" />
+          <span className="h-3 w-3 rounded-[3px] bg-[#0F5A36]" />
           Solar panels ({layout.panels.length})
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-[3px] bg-[#E8F5EC] border border-[#0F3D26]" />
+          <span className="h-3 w-3 rounded-[3px] bg-[#E7F3EB] border border-[#0F5A36]" />
           Walkway & access space
         </span>
         {obstacleZones.length > 0 ? (
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-[3px] bg-[#43564B]" />
+            <span className="h-3 w-3 rounded-[3px] bg-[#415449]" />
             Obstacles ({obstacleZones.length})
           </span>
         ) : null}

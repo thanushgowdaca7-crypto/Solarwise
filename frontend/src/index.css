@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --sw-bg: #F6FAF7;
-  --sw-surface: #FFFFFF;
-  --sw-surface-tint: #E8F5EC;
-  --sw-surface-tint-strong: #D6EEDD;
-  --sw-green-dark: #0F3D26;
-  --sw-green-mid: #166534;
-  --sw-green-light: #4FA36C;
-  --sw-text-primary: #111C16;
-  --sw-text-secondary: #43564B;
-  --sw-text-muted: #5F7166;
-  --sw-border: rgba(17, 28, 22, 0.10);
-  --sw-border-strong: rgba(15, 61, 38, 0.22);
+  --sw-bg: #FBF7EE;
+  --sw-surface: #FFFDF8;
+  --sw-surface-tint: #E7F3EB;
+  --sw-surface-tint-strong: #CDE6D6;
+  --sw-dark: #0E2419;
+  --sw-accent: #0F5A36;
+  --sw-accent-bright: #1B7A4B;
+  --sw-text-primary: #122019;
+  --sw-text-secondary: #415449;
+  --sw-text-muted: #5F7367;
+  --sw-border: rgba(18, 32, 25, 0.11);
+  --sw-border-strong: rgba(15, 90, 54, 0.28);
 }
 
 @layer base {
@@ -41,14 +41,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Keep Leaflet map controls inside the quiet botanical palette */
+/* Keep Leaflet map controls inside the creamy-green palette */
 .leaflet-container {
   font-family: "Plus Jakarta Sans", sans-serif;
-  background-color: #EEF4EF;
+  background-color: #EFECE2;
   z-index: 1;
 }
 
 .leaflet-control-attribution {
   font-size: 10px !important;
-  background: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 253, 248, 0.9) !important;
 }

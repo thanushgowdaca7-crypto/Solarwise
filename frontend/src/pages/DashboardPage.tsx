@@ -10,7 +10,6 @@ import {
 import { AppShell } from '../components/layout/AppShell'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
-import { PlaceholderBanner } from '../components/ui/PlaceholderBanner'
 import { StatCard } from '../components/ui/StatCard'
 import { useAssessment } from '../context/useAssessment'
 import {
@@ -60,10 +59,10 @@ export function DashboardPage() {
     <AppShell>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111C16]">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#122019]">
             Assessment workspace
           </h1>
-          <p className="mt-1 text-sm text-[#43564B]">
+          <p className="mt-1 text-sm text-[#415449]">
             Start a new rooftop assessment or reopen a saved site profile.
           </p>
         </div>
@@ -74,14 +73,6 @@ export function DashboardPage() {
           </Button>
         </div>
       </div>
-
-      <PlaceholderBanner
-        message={
-          health
-            ? `API connected (${health.data_mode} mode). Figures shown are initial placeholder values without active solar calculations.`
-            : 'Showing local placeholder assessments. Start the FastAPI server to sync with backend API routes.'
-        }
-      />
 
       {/* Compact stat row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -109,20 +100,20 @@ export function DashboardPage() {
 
       {/* Start New Assessment Selector */}
       <section aria-labelledby="start-new-heading" className="space-y-3">
-        <h2 id="start-new-heading" className="text-lg font-semibold text-[#111C16]">
+        <h2 id="start-new-heading" className="text-lg font-semibold text-[#122019]">
           Start new assessment
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Card className="flex flex-col justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8F5EC] text-[#0F3D26]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E7F3EB] text-[#0F5A36]">
                 <HouseLine size={20} weight="regular" />
               </span>
               <div>
-                <h3 className="text-[15px] font-semibold text-[#111C16]">
+                <h3 className="text-[15px] font-semibold text-[#122019]">
                   Household rooftop assessment
                 </h3>
-                <p className="mt-1 text-[13px] text-[#43564B] leading-relaxed">
+                <p className="mt-1 text-[13px] text-[#415449] leading-relaxed">
                   For independent homes, duplexes, and residential terraces evaluating net metering and PM Surya Ghar subsidy tiers.
                 </p>
               </div>
@@ -137,14 +128,14 @@ export function DashboardPage() {
 
           <Card className="flex flex-col justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8F5EC] text-[#0F3D26]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E7F3EB] text-[#0F5A36]">
                 <Buildings size={20} weight="regular" />
               </span>
               <div>
-                <h3 className="text-[15px] font-semibold text-[#111C16]">
+                <h3 className="text-[15px] font-semibold text-[#122019]">
                   Small business rooftop assessment
                 </h3>
-                <p className="mt-1 text-[13px] text-[#43564B] leading-relaxed">
+                <p className="mt-1 text-[13px] text-[#415449] leading-relaxed">
                   For clinics, retail shops, bakeries, and offices with high daytime load and commercial DISCOM tariffs.
                 </p>
               </div>
@@ -162,10 +153,10 @@ export function DashboardPage() {
       {/* Previous Assessments Table / List */}
       <section aria-labelledby="previous-heading" className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 id="previous-heading" className="text-lg font-semibold text-[#111C16]">
+          <h2 id="previous-heading" className="text-lg font-semibold text-[#122019]">
             Previous assessments
           </h2>
-          <span className="inline-flex items-center gap-1.5 text-xs text-[#5F7166]">
+          <span className="inline-flex items-center gap-1.5 text-xs text-[#5F7367]">
             <Database size={14} weight="regular" />
             {health?.supabase_configured ? 'Supabase PostgreSQL' : 'Placeholder records'}
           </span>
@@ -174,12 +165,12 @@ export function DashboardPage() {
         <Card padding="none" className="overflow-hidden">
           {loading ? (
             <div className="p-6 space-y-3">
-              <div className="h-10 rounded-lg bg-[#E8F5EC]/60" />
-              <div className="h-10 rounded-lg bg-[#E8F5EC]/40" />
-              <div className="h-10 rounded-lg bg-[#E8F5EC]/30" />
+              <div className="h-10 rounded-lg bg-[#E7F3EB]/60" />
+              <div className="h-10 rounded-lg bg-[#E7F3EB]/40" />
+              <div className="h-10 rounded-lg bg-[#E7F3EB]/30" />
             </div>
           ) : assessments.length === 0 ? (
-            <div className="p-8 text-center text-sm text-[#43564B]">
+            <div className="p-8 text-center text-sm text-[#415449]">
               No assessments recorded yet. Start a household or small business assessment above.
             </div>
           ) : (
@@ -188,7 +179,7 @@ export function DashboardPage() {
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#111C16]/10 bg-[#F6FAF7] text-xs font-medium text-[#5F7166]">
+                    <tr className="border-b border-[#122019]/10 bg-[#FBF7EE] text-xs font-medium text-[#5F7367]">
                       <th className="py-3 px-5">Site</th>
                       <th className="py-3 px-4">Location & DISCOM</th>
                       <th className="py-3 px-4 text-right">Plant size</th>
@@ -198,37 +189,37 @@ export function DashboardPage() {
                       <th className="py-3 px-5 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#111C16]/10 text-sm">
+                  <tbody className="divide-y divide-[#122019]/10 text-sm">
                     {assessments.map((item) => (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#F6FAF7]/70 transition-colors duration-150"
+                        className="hover:bg-[#FBF7EE]/70 transition-colors duration-150"
                       >
                         <td className="py-3.5 px-5">
-                          <div className="font-medium text-[#111C16]">{item.title}</div>
-                          <div className="text-xs text-[#5F7166] mt-0.5">
+                          <div className="font-medium text-[#122019]">{item.title}</div>
+                          <div className="text-xs text-[#5F7367] mt-0.5">
                             {item.property_type === 'household' ? 'Household' : 'Small business'} · Updated {item.updated_at}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 text-[#43564B]">
+                        <td className="py-3.5 px-4 text-[#415449]">
                           <div>{item.city}, {item.state}</div>
-                          <div className="text-xs text-[#5F7166] font-mono-num">{item.discom}</div>
+                          <div className="text-xs text-[#5F7367] font-mono-num">{item.discom}</div>
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono-num font-medium text-[#111C16]">
+                        <td className="py-3.5 px-4 text-right font-mono-num font-medium text-[#122019]">
                           {item.recommended_kw.toFixed(1)} kW
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono-num font-medium text-[#0F3D26]">
+                        <td className="py-3.5 px-4 text-right font-mono-num font-medium text-[#0F5A36]">
                           {formatINR(item.estimated_annual_savings_inr)}
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono-num text-[#43564B]">
+                        <td className="py-3.5 px-4 text-right font-mono-num text-[#415449]">
                           {item.payback_years.toFixed(1)} yrs
                         </td>
                         <td className="py-3.5 px-4">
                           <span
                             className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${
                               item.status === 'Completed'
-                                ? 'bg-[#E8F5EC] text-[#0F3D26]'
-                                : 'bg-[#F3F5F4] text-[#43564B]'
+                                ? 'bg-[#E7F3EB] text-[#0F5A36]'
+                                : 'bg-[#F3F5F4] text-[#415449]'
                             }`}
                           >
                             {item.status}
@@ -250,21 +241,21 @@ export function DashboardPage() {
               </div>
 
               {/* Mobile cards */}
-              <div className="md:hidden divide-y divide-[#111C16]/10">
+              <div className="md:hidden divide-y divide-[#122019]/10">
                 {assessments.map((item) => (
                   <div key={item.id} className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-sm font-semibold text-[#111C16]">{item.title}</p>
-                        <p className="text-xs text-[#5F7166] mt-0.5">
+                        <p className="text-sm font-semibold text-[#122019]">{item.title}</p>
+                        <p className="text-xs text-[#5F7367] mt-0.5">
                           {item.city}, {item.state} · {item.discom}
                         </p>
                       </div>
                       <span
                         className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ${
                           item.status === 'Completed'
-                            ? 'bg-[#E8F5EC] text-[#0F3D26]'
-                            : 'bg-[#F3F5F4] text-[#43564B]'
+                            ? 'bg-[#E7F3EB] text-[#0F5A36]'
+                            : 'bg-[#F3F5F4] text-[#415449]'
                         }`}
                       >
                         {item.status}
@@ -272,20 +263,20 @@ export function DashboardPage() {
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <div>
-                        <span className="text-[#5F7166] block">Plant</span>
-                        <span className="font-mono-num font-medium text-[#111C16]">
+                        <span className="text-[#5F7367] block">Plant</span>
+                        <span className="font-mono-num font-medium text-[#122019]">
                           {item.recommended_kw.toFixed(1)} kW
                         </span>
                       </div>
                       <div>
-                        <span className="text-[#5F7166] block">Savings / yr</span>
-                        <span className="font-mono-num font-medium text-[#0F3D26]">
+                        <span className="text-[#5F7367] block">Savings / yr</span>
+                        <span className="font-mono-num font-medium text-[#0F5A36]">
                           {formatINR(item.estimated_annual_savings_inr)}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[#5F7166] block">Payback</span>
-                        <span className="font-mono-num font-medium text-[#111C16]">
+                        <span className="text-[#5F7367] block">Payback</span>
+                        <span className="font-mono-num font-medium text-[#122019]">
                           {item.payback_years.toFixed(1)} yrs
                         </span>
                       </div>

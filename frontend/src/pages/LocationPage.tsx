@@ -63,17 +63,17 @@ export function LocationPage() {
   return (
     <AppShell currentStep={1}>
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111C16]">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#122019]">
           Select site location
         </h1>
-        <p className="text-sm text-[#43564B]">
+        <p className="text-sm text-[#415449]">
           Pick an Indian city preset or click on OpenStreetMap to pin your rooftop coordinates and fetch PVGIS solar tilt parameters.
         </p>
       </div>
 
       {/* Quick Indian city presets */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-[#5F7166] mr-1">Quick cities:</span>
+        <span className="text-xs font-medium text-[#5F7367] mr-1">Quick cities:</span>
         {cities.map((preset) => {
           const active = preset.city === location.city
           return (
@@ -83,8 +83,8 @@ export function LocationPage() {
               onClick={() => handleCitySelect(preset)}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
                 active
-                  ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                  : 'border-[#111C16]/12 bg-white text-[#43564B] hover:bg-[#E8F5EC] hover:text-[#111C16]'
+                  ? 'border-[#0F5A36] bg-[#0F5A36] text-white'
+                  : 'border-[#122019]/12 bg-white text-[#415449] hover:bg-[#E7F3EB] hover:text-[#122019]'
               }`}
             >
               <MapPin size={13} weight="regular" />
@@ -105,9 +105,9 @@ export function LocationPage() {
                 setLocation({ ...location, latitude: lat, longitude: lng })
               }
             />
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#5F7166]">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#5F7367]">
               <span>Click anywhere on the map to update rooftop coordinates.</span>
-              <span className="font-mono-num text-[#111C16]">
+              <span className="font-mono-num text-[#122019]">
                 Lat {location.latitude.toFixed(4)} / Lng {location.longitude.toFixed(4)}
               </span>
             </div>
@@ -117,12 +117,12 @@ export function LocationPage() {
           <Card tint padding="sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-2.5">
-                <SunDim size={18} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+                <SunDim size={18} weight="regular" className="text-[#0F5A36] shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-[#111C16]">
+                  <p className="text-sm font-medium text-[#122019]">
                     Location tilt & yield reference ({location.city})
                   </p>
-                  <p className="text-xs text-[#43564B]">
+                  <p className="text-xs text-[#415449]">
                     {pvgisEstimate
                       ? `Flat-roof PVGIS optimum: ${pvgisEstimate.optimal_tilt_deg}° ${pvgisEstimate.reference_orientation} (${pvgisEstimate.source === 'pvgis' ? 'PVGIS API' : 'Latitude model'})`
                       : 'Fetching PVGIS solar angle estimate for pinned coordinates...'}
@@ -130,7 +130,7 @@ export function LocationPage() {
                 </div>
               </div>
               {pvgisEstimate ? (
-                <div className="font-mono-num text-xs font-semibold text-[#0F3D26] bg-white border border-[#0F3D26]/15 rounded-lg px-3 py-1.5">
+                <div className="font-mono-num text-xs font-semibold text-[#0F5A36] bg-white border border-[#0F5A36]/15 rounded-lg px-3 py-1.5">
                   {pvgisEstimate.specific_yield_kwh_per_kwp.toFixed(0)} kWh/kWp/yr
                 </div>
               ) : null}
@@ -214,7 +214,7 @@ export function LocationPage() {
               </FormField>
             </div>
 
-            <div className="pt-3 border-t border-[#111C16]/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-3 border-t border-[#122019]/10 flex flex-wrap items-center justify-between gap-3">
               <Button
                 variant="ghost"
                 size="md"

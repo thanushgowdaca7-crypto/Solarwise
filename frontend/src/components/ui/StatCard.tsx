@@ -13,26 +13,26 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <div
-      className={`rounded-xl border p-5 flex flex-col justify-between gap-3 ${
+      className={`rounded-2xl border p-5 flex flex-col justify-between gap-3 ${
         highlight
-          ? 'bg-[#0F3D26] border-[#0F3D26] text-white'
-          : 'bg-white border-[#111C16]/10 text-[#111C16] shadow-[0_1px_2px_rgba(17,28,22,0.04)]'
+          ? 'bg-[#0E2419] border-[#0E2419] text-[#FFFDF8] shadow-[0_6px_20px_rgba(35,20,11,0.16)]'
+          : 'bg-[#FFFDF8] border-[#122019]/10 text-[#122019] shadow-[0_1px_3px_rgba(35,23,16,0.04)]'
       }`}
     >
       <span
         className={`text-[13px] font-medium ${
-          highlight ? 'text-[#D6EEDD]' : 'text-[#43564B]'
+          highlight ? 'text-[#A7E3C0]' : 'text-[#415449]'
         }`}
       >
         {label}
       </span>
-      <div className="text-[28px] leading-none font-medium tabular-nums tracking-tight">
+      <div className="text-[28px] leading-none font-semibold tabular-nums tracking-tight">
         {value}
       </div>
       {context ? (
         <span
           className={`text-xs ${
-            highlight ? 'text-[#BBE2C8]' : 'text-[#5F7166]'
+            highlight ? 'text-[#86D4A7]' : 'text-[#5F7367]'
           }`}
         >
           {context}

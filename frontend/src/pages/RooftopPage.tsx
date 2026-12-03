@@ -164,15 +164,15 @@ export function RooftopPage() {
     <AppShell currentStep={2}>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111C16]">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#122019]">
             Tell us about your rooftop
           </h1>
-          <p className="mt-1 text-sm text-[#43564B]">
+          <p className="mt-1 text-sm text-[#415449]">
             Location: {location.city}, {location.state} ({location.latitude.toFixed(4)}° N, {location.longitude.toFixed(4)}° E). Enter your terrace dimensions and obstacles — SolarWise handles the technical sizing.
           </p>
         </div>
         {storageMode ? (
-          <span className="text-xs font-mono-num text-[#5F7166]">
+          <span className="text-xs font-mono-num text-[#5F7367]">
             Saved via {storageMode === 'supabase' ? 'Supabase' : 'local storage'}
           </span>
         ) : null}
@@ -184,7 +184,7 @@ export function RooftopPage() {
           <Card className="space-y-6">
             {/* Property Category */}
             <div>
-              <span className="block text-sm font-medium text-[#111C16] mb-2">
+              <span className="block text-sm font-medium text-[#122019] mb-2">
                 Building type
               </span>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -193,14 +193,14 @@ export function RooftopPage() {
                   onClick={() => setRooftop({ ...rooftop, property_type: 'household' })}
                   className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors cursor-pointer ${
                     rooftop.property_type === 'household'
-                      ? 'border-[#0F3D26] bg-[#E8F5EC]'
-                      : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                      ? 'border-[#0F5A36] bg-[#E7F3EB]'
+                      : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
                   }`}
                 >
-                  <HouseLine size={18} weight="regular" className="text-[#0F3D26] shrink-0" />
+                  <HouseLine size={18} weight="regular" className="text-[#0F5A36] shrink-0" />
                   <div>
-                    <div className="text-sm font-semibold text-[#111C16]">Home</div>
-                    <div className="text-xs text-[#5F7166]">Independent house or duplex</div>
+                    <div className="text-sm font-semibold text-[#122019]">Home</div>
+                    <div className="text-xs text-[#5F7367]">Independent house or duplex</div>
                   </div>
                 </button>
 
@@ -209,14 +209,14 @@ export function RooftopPage() {
                   onClick={() => setRooftop({ ...rooftop, property_type: 'small_business' })}
                   className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors cursor-pointer ${
                     rooftop.property_type === 'small_business'
-                      ? 'border-[#0F3D26] bg-[#E8F5EC]'
-                      : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                      ? 'border-[#0F5A36] bg-[#E7F3EB]'
+                      : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
                   }`}
                 >
-                  <Buildings size={18} weight="regular" className="text-[#0F3D26] shrink-0" />
+                  <Buildings size={18} weight="regular" className="text-[#0F5A36] shrink-0" />
                   <div>
-                    <div className="text-sm font-semibold text-[#111C16]">Small business</div>
-                    <div className="text-xs text-[#5F7166]">Shop, clinic, or office</div>
+                    <div className="text-sm font-semibold text-[#122019]">Small business</div>
+                    <div className="text-xs text-[#5F7367]">Shop, clinic, or office</div>
                   </div>
                 </button>
               </div>
@@ -273,7 +273,7 @@ export function RooftopPage() {
 
             {/* Roof Type: Flat vs Sloped */}
             <div>
-              <span className="block text-sm font-medium text-[#111C16] mb-2">
+              <span className="block text-sm font-medium text-[#122019] mb-2">
                 Roof type
               </span>
               <div className="grid grid-cols-2 gap-3">
@@ -282,24 +282,24 @@ export function RooftopPage() {
                   onClick={() => handleRoofStyleChange('flat')}
                   className={`rounded-lg border p-3 text-left transition-colors cursor-pointer ${
                     rooftop.roof_style === 'flat'
-                      ? 'border-[#0F3D26] bg-[#E8F5EC]'
-                      : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                      ? 'border-[#0F5A36] bg-[#E7F3EB]'
+                      : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
                   }`}
                 >
-                  <div className="text-sm font-semibold text-[#111C16]">Flat roof</div>
-                  <div className="text-xs text-[#5F7166]">Open concrete terrace</div>
+                  <div className="text-sm font-semibold text-[#122019]">Flat roof</div>
+                  <div className="text-xs text-[#5F7367]">Open concrete terrace</div>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRoofStyleChange('sloped')}
                   className={`rounded-lg border p-3 text-left transition-colors cursor-pointer ${
                     rooftop.roof_style === 'sloped'
-                      ? 'border-[#0F3D26] bg-[#E8F5EC]'
-                      : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                      ? 'border-[#0F5A36] bg-[#E7F3EB]'
+                      : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
                   }`}
                 >
-                  <div className="text-sm font-semibold text-[#111C16]">Sloped roof</div>
-                  <div className="text-xs text-[#5F7166]">Tilted tile or metal sheet</div>
+                  <div className="text-sm font-semibold text-[#122019]">Sloped roof</div>
+                  <div className="text-xs text-[#5F7367]">Tilted tile or metal sheet</div>
                 </button>
               </div>
             </div>
@@ -307,10 +307,10 @@ export function RooftopPage() {
             {/* Simple Obstacle Section */}
             <div className="space-y-3">
               <div>
-                <span className="block text-sm font-medium text-[#111C16]">
+                <span className="block text-sm font-medium text-[#122019]">
                   Are there any obstacles on or near your roof?
                 </span>
-                <p className="text-xs text-[#5F7166] mt-0.5">
+                <p className="text-xs text-[#5F7367] mt-0.5">
                   Select any items that block space or cast shadows on your terrace.
                 </p>
               </div>
@@ -327,8 +327,8 @@ export function RooftopPage() {
                       onClick={() => handleToggleObstacle(preset)}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                          : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
+                          ? 'border-[#0F5A36] bg-[#0F5A36] text-white'
+                          : 'border-[#122019]/15 bg-white text-[#415449] hover:bg-[#E7F3EB]'
                       }`}
                     >
                       {selected ? <Check size={12} weight="bold" /> : null}
@@ -342,8 +342,8 @@ export function RooftopPage() {
                   onClick={handleToggleNoObstacles}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
                     rooftop.no_obstacles
-                      ? 'border-[#0F3D26] bg-[#0F3D26] text-white'
-                      : 'border-[#111C16]/15 bg-white text-[#43564B] hover:bg-[#E8F5EC]'
+                      ? 'border-[#0F5A36] bg-[#0F5A36] text-white'
+                      : 'border-[#122019]/15 bg-white text-[#415449] hover:bg-[#E7F3EB]'
                   }`}
                 >
                   {rooftop.no_obstacles ? <Check size={12} weight="bold" /> : null}
@@ -358,14 +358,14 @@ export function RooftopPage() {
                     return (
                       <div
                         key={obs.kind}
-                        className="rounded-xl border border-[#111C16]/10 bg-[#F6FAF7] p-3.5 space-y-3"
+                        className="rounded-xl border border-[#122019]/10 bg-[#FBF7EE] p-3.5 space-y-3"
                       >
-                        <div className="text-xs font-semibold text-[#111C16]">
+                        <div className="text-xs font-semibold text-[#122019]">
                           {meta?.label ?? obs.kind} — approximate details
                         </div>
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                           <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-medium text-[#43564B]">
+                            <span className="text-[11px] font-medium text-[#415449]">
                               Height (m)
                             </span>
                             <TextInput
@@ -384,7 +384,7 @@ export function RooftopPage() {
                           </label>
 
                           <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-medium text-[#43564B]">
+                            <span className="text-[11px] font-medium text-[#415449]">
                               Distance (m)
                             </span>
                             <TextInput
@@ -403,7 +403,7 @@ export function RooftopPage() {
                           </label>
 
                           <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-medium text-[#43564B]">
+                            <span className="text-[11px] font-medium text-[#415449]">
                               Position
                             </span>
                             <SelectInput
@@ -433,10 +433,10 @@ export function RooftopPage() {
             {/* Simple Sunlight Observation */}
             <div className="space-y-2.5">
               <div>
-                <span className="block text-sm font-medium text-[#111C16]">
+                <span className="block text-sm font-medium text-[#122019]">
                   How sunny is your rooftop during the day?
                 </span>
-                <p className="text-xs text-[#5F7166] mt-0.5">
+                <p className="text-xs text-[#5F7367] mt-0.5">
                   Your observation helps adjust the estimate, though an on-site check is still needed for exact shadow mapping.
                 </p>
               </div>
@@ -452,15 +452,15 @@ export function RooftopPage() {
                       }
                       className={`rounded-lg border p-3 text-left transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[#0F3D26] bg-[#E8F5EC]'
-                          : 'border-[#111C16]/12 bg-white hover:bg-[#F6FAF7]'
+                          ? 'border-[#0F5A36] bg-[#E7F3EB]'
+                          : 'border-[#122019]/12 bg-white hover:bg-[#FBF7EE]'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#111C16]">
-                        <Sun size={14} weight="regular" className="text-[#0F3D26] shrink-0" />
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#122019]">
+                        <Sun size={14} weight="regular" className="text-[#0F5A36] shrink-0" />
                         {opt.label}
                       </div>
-                      <p className="mt-1 text-[11px] text-[#5F7166] leading-snug">
+                      <p className="mt-1 text-[11px] text-[#5F7367] leading-snug">
                         {opt.hint}
                       </p>
                     </button>
@@ -469,7 +469,7 @@ export function RooftopPage() {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#111C16]/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-3 border-t border-[#122019]/10 flex flex-wrap items-center justify-between gap-3">
               <Button variant="ghost" onClick={() => navigate('/assess/location')}>
                 <ArrowLeft size={16} weight="regular" />
                 Back to location
@@ -515,28 +515,28 @@ export function RooftopPage() {
               {/* Location-specific PVGIS Tilt & Orientation */}
               <Card tint className="space-y-3">
                 <div className="flex items-start gap-2.5">
-                  <Compass size={18} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+                  <Compass size={18} weight="regular" className="text-[#0F5A36] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <h2 className="text-sm font-semibold text-[#111C16]">
+                    <h2 className="text-sm font-semibold text-[#122019]">
                       Recommended tilt & orientation: {calc.tilt_recommendation.recommended_tilt_deg}° {calc.tilt_recommendation.recommended_orientation}
                     </h2>
-                    <p className="text-xs text-[#43564B] leading-relaxed">
+                    <p className="text-xs text-[#415449] leading-relaxed">
                       {calc.tilt_recommendation.mysuru_reference_note}
                     </p>
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/90 border border-[#0F3D26]/15 p-3 flex items-start gap-2 text-xs text-[#43564B]">
-                  <Info size={15} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+                <div className="rounded-lg bg-white/90 border border-[#0F5A36]/15 p-3 flex items-start gap-2 text-xs text-[#415449]">
+                  <Info size={15} weight="regular" className="text-[#0F5A36] shrink-0 mt-0.5" />
                   <span>{calc.tilt_recommendation.design_disclaimer}</span>
                 </div>
               </Card>
 
               {/* Transparent Calculation Assumptions */}
               <Card className="space-y-2.5">
-                <h2 className="text-sm font-semibold text-[#111C16]">
+                <h2 className="text-sm font-semibold text-[#122019]">
                   How SolarWise estimated this
                 </h2>
-                <ul className="space-y-1.5 text-xs text-[#43564B]">
+                <ul className="space-y-1.5 text-xs text-[#415449]">
                   {calc.assumptions?.map((line) => (
                     <li key={line}>• {line}</li>
                   ))}
@@ -545,14 +545,14 @@ export function RooftopPage() {
               </Card>
 
               {/* Structural Safety Disclaimer */}
-              <div className="rounded-xl border border-[#111C16]/12 bg-white px-4 py-3 flex items-start gap-2.5 text-xs text-[#43564B]">
-                <WarningCircle size={16} weight="regular" className="text-[#0F3D26] shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-[#122019]/12 bg-white px-4 py-3 flex items-start gap-2.5 text-xs text-[#415449]">
+                <WarningCircle size={16} weight="regular" className="text-[#0F5A36] shrink-0 mt-0.5" />
                 <span>{calc.structural_disclaimer}</span>
               </div>
             </>
           ) : (
             <Card>
-              <div className="py-12 text-center text-sm text-[#5F7166]">
+              <div className="py-12 text-center text-sm text-[#5F7367]">
                 Calculating rooftop capacity and PVGIS tilt for {location.city}...
               </div>
             </Card>

@@ -47,13 +47,13 @@ export function MonthlyRecordsEditor({
   }
 
   return (
-    <div className="rounded-xl border border-[#111C16]/10 bg-[#F6FAF7] p-4 space-y-3">
+    <div className="rounded-xl border border-[#122019]/10 bg-[#FBF7EE] p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#111C16]">
+          <h3 className="text-sm font-semibold text-[#122019]">
             Multiple monthly bill records (optional)
           </h3>
-          <p className="text-xs text-[#5F7166]">
+          <p className="text-xs text-[#5F7367]">
             Add 2 or more months to average seasonal highs and lows automatically.
           </p>
         </div>
@@ -72,7 +72,7 @@ export function MonthlyRecordsEditor({
 
       {records.length > 0 ? (
         <div className="space-y-2.5">
-          <div className="hidden sm:grid sm:grid-cols-12 gap-2 px-1 text-[11px] font-medium text-[#5F7166]">
+          <div className="hidden sm:grid sm:grid-cols-12 gap-2 px-1 text-[11px] font-medium text-[#5F7367]">
             <span className="col-span-3">Month</span>
             <span className="col-span-4">Units (kWh)</span>
             <span className="col-span-4">Bill amount (₹)</span>
@@ -82,7 +82,7 @@ export function MonthlyRecordsEditor({
           {records.map((rec) => (
             <div
               key={rec.id}
-              className="grid grid-cols-1 gap-2 rounded-lg border border-[#111C16]/10 bg-white p-2.5 sm:grid-cols-12 sm:items-center"
+              className="grid grid-cols-1 gap-2 rounded-lg border border-[#122019]/10 bg-white p-2.5 sm:grid-cols-12 sm:items-center"
             >
               <div className="sm:col-span-3">
                 <TextInput
@@ -130,7 +130,7 @@ export function MonthlyRecordsEditor({
                 <button
                   type="button"
                   onClick={() => handleRemove(rec.id)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#5F7166] hover:bg-[#FEE2E2] hover:text-[#B91C1C] transition-colors cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#5F7367] hover:bg-[#FEE2E2] hover:text-[#B91C1C] transition-colors cursor-pointer"
                   aria-label={`Remove ${rec.month_label}`}
                 >
                   <Trash size={15} weight="regular" />
