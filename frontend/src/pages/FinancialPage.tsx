@@ -19,6 +19,7 @@ import {
   YAxis,
 } from 'recharts'
 import { AppShell } from '../components/layout/AppShell'
+import { LocalProvidersSection } from '../components/providers/LocalProvidersSection'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { FormField, TextInput } from '../components/ui/FormField'
@@ -473,6 +474,9 @@ export function FinancialPage() {
               </div>
             </Card>
           ) : null}
+
+          {/* LOCAL PROVIDERS */}
+          <LocalProvidersSection city={location.city} />
 
           {/* HOW IS THIS CALCULATED? */}
           <Card tint className="space-y-2.5">

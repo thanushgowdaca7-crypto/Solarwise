@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { to: '/assess/consumption', label: 'Usage' },
   { to: '/assess/recommendations', label: 'Recommendation' },
   { to: '/assess/financial', label: 'Financials' },
+  { to: '/providers', label: 'Providers' },
 ]
 
 export function Navbar() {

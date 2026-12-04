@@ -1,4 +1,11 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
+import {
+  useState,
+  type ChangeEvent,
+  type FocusEvent,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+} from 'react'
 
 interface FormFieldProps {
   label: string
@@ -40,9 +47,53 @@ const controlBase =
 
 export function TextInput({
   className = '',
+  type,
+  value,
+  onChange,
+  onFocus,
+  onBlur,
   ...props
 }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={`${controlBase} ${className}`} {...props} />
+  const [isFocused, setIsFocused] = useState(false)
+  const [draft, setDraft] = useState('')
+
+  const isControlledNumber = type === 'number' && value !== undefined
+
+  const handleFocus = (e: FocusEvent<HTMLInputElement>) => {
+    if (isControlledNumber) {
+      setIsFocused(true)
+      setDraft(value === null ? '' : String(value))
+    }
+    onFocus?.(e)
+  }
+
+  const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
+    if (isControlledNumber) {
+      setIsFocused(false)
+    }
+    onBlur?.(e)
+  }
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (isControlledNumber) {
+      setDraft(e.target.value)
+    }
+    onChange?.(e)
+  }
+
+  const displayValue = isControlledNumber && isFocused ? draft : value
+
+  return (
+    <input
+      type={type}
+      value={displayValue}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      onChange={handleChange}
+      className={`${controlBase} ${className}`}
+      {...props}
+    />
+  )
 }
 
 export function SelectInput({

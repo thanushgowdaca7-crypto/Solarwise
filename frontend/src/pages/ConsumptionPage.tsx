@@ -504,34 +504,6 @@ export function ConsumptionPage() {
                   </SelectInput>
                 </FormField>
               </div>
-
-              <div className="rounded-lg border border-[#122019]/10 bg-[#FBF7EE] p-3.5 space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <label
-                    htmlFor="daytime-share"
-                    className="text-xs font-medium text-[#122019]"
-                  >
-                    Daytime usage share (9 AM – 5 PM)
-                  </label>
-                  <span className="font-mono-num text-xs font-semibold text-[#0F5A36]">
-                    {consumption.daytime_usage_share_pct}%
-                  </span>
-                </div>
-                <input
-                  id="daytime-share"
-                  type="range"
-                  min={10}
-                  max={95}
-                  value={consumption.daytime_usage_share_pct}
-                  onChange={(e) =>
-                    setConsumption({
-                      ...consumption,
-                      daytime_usage_share_pct: Number(e.target.value),
-                    })
-                  }
-                  className="w-full accent-[#0F5A36] cursor-pointer"
-                />
-              </div>
             </div>
 
             <div className="pt-3 border-t border-[#122019]/10 flex flex-wrap items-center justify-between gap-3">
