@@ -73,7 +73,7 @@ export function LandingPage() {
         {/* Subtle readability scrim only behind the upper-center text */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_34%,rgba(255,255,255,0.68)_0%,rgba(255,255,255,0.22)_46%,transparent_72%)]"
+          className="hero-scrim pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_34%,rgba(255,255,255,0.68)_0%,rgba(255,255,255,0.22)_46%,transparent_72%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 pb-36 pt-8 text-center sm:px-6 lg:px-8">

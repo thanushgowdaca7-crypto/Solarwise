@@ -52,3 +52,128 @@
   font-size: 10px !important;
   background: rgba(255, 253, 248, 0.9) !important;
 }
+
+/* ============================================================
+   Calm Deep-Forest Dark Mode (low-glare, eye-friendly)
+   ============================================================ */
+:root[data-theme="dark"] {
+  --sw-bg: #0B1510;
+  --sw-surface: #122018;
+  --sw-surface-tint: #1A3325;
+  --sw-surface-tint-strong: #234532;
+  --sw-dark: #1B4D34;
+  --sw-accent: #4ADE80;
+  --sw-accent-bright: #6EE7B7;
+  --sw-text-primary: #ECF4EE;
+  --sw-text-secondary: #B6C9BC;
+  --sw-text-muted: #8BA395;
+  --sw-border: rgba(236, 244, 238, 0.14);
+  --sw-border-strong: rgba(74, 222, 128, 0.32);
+}
+
+[data-theme="dark"] body {
+  background-color: #0B1510;
+  color: #ECF4EE;
+}
+
+/* Surfaces & backgrounds */
+[data-theme="dark"] .bg-\[\#FBF7EE\] {
+  background-color: #0B1510 !important;
+}
+
+[data-theme="dark"] .bg-\[\#FFFDF8\],
+[data-theme="dark"] .bg-\[\#FFFDF8\]\/95,
+[data-theme="dark"] .bg-white {
+  background-color: #122018 !important;
+}
+
+[data-theme="dark"] .bg-\[\#FEFBF3\] {
+  background-color: #17281F !important;
+}
+
+[data-theme="dark"] .bg-\[\#E7F3EB\],
+[data-theme="dark"] .bg-\[\#E7F3EB\]\/60,
+[data-theme="dark"] .bg-\[\#E7F3EB\]\/75 {
+  background-color: #1A3325 !important;
+}
+
+[data-theme="dark"] .bg-\[\#EFECE2\] {
+  background-color: #1B2D23 !important;
+}
+
+[data-theme="dark"] .bg-\[\#0E2419\] {
+  background-color: #1B4D34 !important;
+}
+
+[data-theme="dark"] .bg-\[\#0F5A36\] {
+  background-color: #166E43 !important;
+}
+
+/* Text colors */
+[data-theme="dark"] .text-\[\#122019\],
+[data-theme="dark"] .text-\[\#1F2D25\],
+[data-theme="dark"] .text-\[\#111613\] {
+  color: #ECF4EE !important;
+}
+
+[data-theme="dark"] .text-\[\#415449\] {
+  color: #B6C9BC !important;
+}
+
+[data-theme="dark"] .text-\[\#5F7367\] {
+  color: #8BA395 !important;
+}
+
+[data-theme="dark"] .text-\[\#0F5A36\] {
+  color: #5CE096 !important;
+}
+
+/* Borders & hover surfaces */
+[data-theme="dark"] [class*="border-[#122019]"],
+[data-theme="dark"] [class*="border-[#111613]"] {
+  border-color: rgba(236, 244, 238, 0.14) !important;
+}
+
+[data-theme="dark"] [class*="divide-[#122019]"] > :not(:last-child) {
+  border-color: rgba(236, 244, 238, 0.1) !important;
+}
+
+[data-theme="dark"] .hover\:bg-\[\#E7F3EB\]:hover,
+[data-theme="dark"] .hover\:bg-\[\#EFECE2\]:hover,
+[data-theme="dark"] .hover\:bg-white:hover {
+  background-color: #1D3729 !important;
+}
+
+[data-theme="dark"] .hover\:text-\[\#122019\]:hover {
+  color: #FFFFFF !important;
+}
+
+/* Inputs & selects */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color: #ECF4EE;
+}
+
+[data-theme="dark"] input::placeholder {
+  color: rgba(139, 163, 149, 0.75) !important;
+}
+
+/* Landing hero scrim in dark mode */
+[data-theme="dark"] .hero-scrim {
+  background: radial-gradient(ellipse at 50% 34%, rgba(11, 21, 16, 0.78) 0%, rgba(11, 21, 16, 0.45) 52%, rgba(11, 21, 16, 0.25) 100%) !important;
+}
+
+/* Leaflet map dimming for eye comfort */
+[data-theme="dark"] .leaflet-container {
+  background-color: #0F1C15;
+}
+
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.78) contrast(1.06);
+}
+
+[data-theme="dark"] .leaflet-control-attribution {
+  background: rgba(18, 32, 24, 0.9) !important;
+  color: #B6C9BC !important;
+}

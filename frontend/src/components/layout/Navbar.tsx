@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { List, Plus, SunDim, X } from '@phosphor-icons/react'
+import { List, Moon, Plus, Sun, SunDim, X } from '@phosphor-icons/react'
+import { useTheme } from '../../context/useTheme'
 import { useAssessment } from '../../context/useAssessment'
 import { Button } from '../ui/Button'
 
@@ -18,6 +19,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const navigate = useNavigate()
   const { startNewAssessment } = useAssessment()
+  const { theme, toggleTheme } = useTheme()
 
   const handleNewAssessment = () => {
     startNewAssessment()
@@ -56,22 +58,51 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#122019]/15 bg-[#FEFBF3] px-3 text-xs font-medium text-[#122019] hover:bg-[#E7F3EB] transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? (
+              <>
+                <Sun size={15} weight="regular" className="text-[#0F5A36]" />
+                <span>Light</span>
+              </>
+            ) : (
+              <>
+                <Moon size={15} weight="regular" className="text-[#0F5A36]" />
+                <span>Dark</span>
+              </>
+            )}
+          </button>
           <Button size="sm" onClick={handleNewAssessment}>
             <Plus size={15} weight="regular" />
             New assessment
           </Button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111613]/12 bg-white text-[#111613] hover:bg-[#EAF6EE]"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
-        </button>
+        <div className="lg:hidden flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#122019]/12 bg-[#FEFBF3] text-[#122019] hover:bg-[#E7F3EB] cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun size={18} weight="regular" /> : <Moon size={18} weight="regular" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111613]/12 bg-white text-[#111613] hover:bg-[#EAF6EE]"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen ? (
