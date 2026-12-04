@@ -5,7 +5,7 @@ import { useAssessment } from '../../context/useAssessment'
 import { Button } from '../ui/Button'
 
 const NAV_LINKS = [
-  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/workspace', label: 'Dashboard' },
   { to: '/assess/location', label: 'Location' },
   { to: '/assess/rooftop', label: 'Rooftop' },
   { to: '/assess/consumption', label: 'Usage' },

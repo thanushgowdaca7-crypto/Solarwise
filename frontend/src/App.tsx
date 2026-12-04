@@ -14,7 +14,8 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/dashboard" element={<Navigate to="/" replace />} />
+          <Route path="/workspace" element={<DashboardPage />} />
           <Route path="/assess/location" element={<LocationPage />} />
           <Route path="/assess/rooftop" element={<RooftopPage />} />
           <Route path="/assess/consumption" element={<ConsumptionPage />} />

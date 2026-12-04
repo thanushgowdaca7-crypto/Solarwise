@@ -32,7 +32,7 @@ export function AppShell({ children, currentStep, fullBleed = false }: AppShellP
             <span>Independent rooftop solar planning for India</span>
           </div>
           <div className="flex flex-wrap items-center gap-5">
-            <Link to="/dashboard" className="hover:text-[#122019] transition-colors">
+            <Link to="/workspace" className="hover:text-[#122019] transition-colors">
               Dashboard
             </Link>
             <Link to="/assess/location" className="hover:text-[#122019] transition-colors">

@@ -218,7 +218,7 @@ export function LocationPage() {
               <Button
                 variant="ghost"
                 size="md"
-                onClick={() => navigate('/dashboard')}
+                onClick={() => navigate('/workspace')}
               >
                 <ArrowLeft size={16} weight="regular" />
                 Back to dashboard

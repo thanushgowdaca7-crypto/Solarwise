@@ -91,7 +91,7 @@ export function LandingPage() {
                 New assessment
                 <ArrowRight size={16} weight="regular" />
               </Button>
-              <Link to="/dashboard">
+              <Link to="/workspace">
                 <Button variant="secondary" size="lg">
                   Open dashboard
                 </Button>

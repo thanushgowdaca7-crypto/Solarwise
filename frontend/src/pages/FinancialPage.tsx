@@ -73,7 +73,7 @@ export function FinancialPage() {
     await syncDraftStep('complete')
     setSavedNotice(true)
     setTimeout(() => {
-      navigate('/dashboard')
+      navigate('/workspace')
     }, 400)
   }
 
