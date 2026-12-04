@@ -224,48 +224,30 @@ export function ConsumptionPage() {
             {consumption.input_mode === 'bill' ? (
               <div className="space-y-5">
                 {/* Explicit units vs bill-only choice */}
-                <div className="rounded-xl border border-[#122019]/10 bg-[#FBF7EE] p-4 space-y-3">
-                  <span className="block text-sm font-medium text-[#122019]">
-                    Do you know your monthly electricity units (kWh)?
-                  </span>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() =>
+                <div className="rounded-xl border border-[#122019]/10 bg-[#FBF7EE] p-4">
+                  <FormField
+                    label="Do you know your monthly electricity units (kWh)?"
+                    htmlFor="bill-knows-units"
+                  >
+                    <SelectInput
+                      id="bill-knows-units"
+                      value={consumption.bill_knows_units ? 'yes' : 'no'}
+                      onChange={(e) => {
+                        const knowsUnits = e.target.value === 'yes'
                         setConsumption({
                           ...consumption,
-                          bill_knows_units: true,
+                          bill_knows_units: knowsUnits,
                           monthly_units_kwh:
-                            consumption.monthly_units_kwh > 0
-                              ? consumption.monthly_units_kwh
-                              : 500,
+                            knowsUnits && consumption.monthly_units_kwh <= 0
+                              ? 500
+                              : consumption.monthly_units_kwh,
                         })
-                      }
-                      className={`rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
-                        consumption.bill_knows_units
-                          ? 'border-[#0F5A36] bg-white text-[#0F5A36]'
-                          : 'border-[#122019]/10 bg-transparent text-[#415449] hover:bg-white'
-                      }`}
+                      }}
                     >
-                      Yes, I have kWh units from my bill
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setConsumption({
-                          ...consumption,
-                          bill_knows_units: false,
-                        })
-                      }
-                      className={`rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
-                        !consumption.bill_knows_units
-                          ? 'border-[#0F5A36] bg-white text-[#0F5A36]'
-                          : 'border-[#122019]/10 bg-transparent text-[#415449] hover:bg-white'
-                      }`}
-                    >
-                      I only know my bill amount (₹)
-                    </button>
-                  </div>
+                      <option value="yes">Yes, I have kWh units from my bill</option>
+                      <option value="no">I only know my bill amount (₹)</option>
+                    </SelectInput>
+                  </FormField>
                 </div>
 
                 {/* Single-month / Average Inputs */}
