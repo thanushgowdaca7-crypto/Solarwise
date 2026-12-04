@@ -18,6 +18,7 @@ import {
   YAxis,
 } from 'recharts'
 import { AppShell } from '../components/layout/AppShell'
+import { SolarPoweredAppliancesCard } from '../components/recommendation/SolarPoweredAppliancesCard'
 import { RooftopLayoutPreview } from '../components/rooftop/RooftopLayoutPreview'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
@@ -195,6 +196,13 @@ export function RecommendationPage() {
               />
             </div>
           </section>
+
+          {/* Unique Feature: Light Electrical Appliances Solely Powered by Solar */}
+          <SolarPoweredAppliancesCard
+            installedKw={rec.recommended_option.installed_kw}
+            annualGenerationKwh={rec.recommended_option.annual_generation_kwh}
+            monthlyGenerationKwh={rec.recommended_option.monthly_generation_kwh}
+          />
 
           {/* Monthly Chart (7 cols) + All Feasible Configurations Table (5 cols) */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
