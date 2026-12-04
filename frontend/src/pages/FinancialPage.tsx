@@ -19,6 +19,7 @@ import {
   YAxis,
 } from 'recharts'
 import { AppShell } from '../components/layout/AppShell'
+import { SolarBrandComparisonCard } from '../components/financial/SolarBrandComparisonCard'
 import { LocalProvidersSection } from '../components/providers/LocalProvidersSection'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
@@ -474,6 +475,9 @@ export function FinancialPage() {
               </div>
             </Card>
           ) : null}
+
+          {/* INTERACTIVE BRAND COMPARISON */}
+          <SolarBrandComparisonCard recommendedKw={data.recommended_kw} />
 
           {/* LOCAL PROVIDERS */}
           <LocalProvidersSection city={location.city} />
